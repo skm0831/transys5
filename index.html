@@ -37,22 +37,14 @@
       --ok-bg: #ecfdf5;
       --ok-border: #6ee7b7;
       --ok-text: #047857;
-      --ok-badge: rgba(16, 185, 129, 0.14);
 
       --no-bg: #fff1f2;
       --no-border: #fda4af;
       --no-text: #be123c;
-      --no-badge: rgba(244, 63, 94, 0.14);
-
-      --hol-bg: #fffbeb;
-      --hol-border: #fcd34d;
-      --hol-text: #b45309;
-      --hol-badge: rgba(245, 158, 11, 0.16);
 
       --wknd-bg: #eff6ff;
       --wknd-border: #93c5fd;
       --wknd-text: #1d4ed8;
-      --wknd-badge: rgba(59, 130, 246, 0.14);
     }
 
     html.dark {
@@ -75,22 +67,14 @@
       --ok-bg: rgba(6, 78, 59, 0.32);
       --ok-border: rgba(16, 185, 129, 0.45);
       --ok-text: #34d399;
-      --ok-badge: rgba(16, 185, 129, 0.2);
 
       --no-bg: rgba(136, 19, 55, 0.34);
       --no-border: rgba(244, 63, 94, 0.5);
       --no-text: #fb7185;
-      --no-badge: rgba(244, 63, 94, 0.22);
-
-      --hol-bg: rgba(120, 53, 15, 0.34);
-      --hol-border: rgba(245, 158, 11, 0.5);
-      --hol-text: #fbbf24;
-      --hol-badge: rgba(245, 158, 11, 0.22);
 
       --wknd-bg: rgba(30, 58, 138, 0.34);
       --wknd-border: rgba(96, 165, 250, 0.5);
       --wknd-text: #60a5fa;
-      --wknd-badge: rgba(59, 130, 246, 0.22);
     }
 
     *, *::before, *::after {
@@ -101,7 +85,7 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: "Pretendard", system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.4;
@@ -300,7 +284,6 @@
       color: #60a5fa;
     }
 
-    /* Segmented Toggles (End-number & Today/Tomorrow) */
     .segment-box {
       display: grid;
       gap: 6px;
@@ -319,10 +302,6 @@
       grid-template-columns: repeat(5, 1fr);
     }
 
-    .segment-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
     .seg-btn {
       padding: 10px 4px;
       border-radius: 12px;
@@ -332,7 +311,6 @@
       text-align: center;
       transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       border: 1px solid transparent;
@@ -356,117 +334,100 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
 
-    .toggle-sub {
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.78;
-      margin-bottom: 2px;
+    /* Dual Split Status Cards (오늘 / 내일 side-by-side) */
+    .dual-status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .toggle-date {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .status-half {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Status Card */
-    .status-card {
-      border-width: 1.5px;
-    }
-
-    .status-card.state-neutral {
+    .status-half.state-neutral {
       background-color: var(--bg-card);
       border-color: var(--border-subtle);
       border-width: 1px;
       box-shadow: none;
     }
 
-    .status-card.state-ok {
+    .status-half.state-ok {
       background-color: var(--ok-bg);
       border-color: var(--ok-border);
     }
 
-    .status-card.state-no {
+    .status-half.state-no {
       background-color: var(--no-bg);
       border-color: var(--no-border);
     }
 
-    .status-card.state-hol {
-      background-color: var(--hol-bg);
-      border-color: var(--hol-border);
-    }
-
-    .status-card.state-wknd {
+    .status-half.state-wknd {
       background-color: var(--wknd-bg);
       border-color: var(--wknd-border);
     }
 
-    .status-banner {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .status-dot-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
+    /* Row layout inside each half: Emoji LEFT, 2-line text RIGHT */
+    .status-top-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .status-emoji {
+      font-size: 24px;
+      line-height: 1;
       flex-shrink: 0;
-      background-color: var(--bg-card);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
-    .state-neutral .status-dot-wrap {
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-      box-shadow: none;
+    .status-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 1.2;
     }
 
-    .status-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 4px;
+    .status-day-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
     }
 
-    .state-neutral .status-tag { background-color: var(--bg-subtle); color: var(--text-sub); }
-    .state-ok .status-tag { background-color: var(--ok-badge); color: var(--ok-text); }
-    .state-no .status-tag { background-color: var(--no-badge); color: var(--no-text); }
-    .state-hol .status-tag { background-color: var(--hol-badge); color: var(--hol-text); }
-    .state-wknd .status-tag { background-color: var(--wknd-badge); color: var(--wknd-text); }
-
-    .status-headline {
-      font-size: 17px;
+    .status-state-line {
+      font-size: 16.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.3;
+      margin-top: 1px;
     }
 
-    .state-neutral .status-headline { color: var(--text-main); }
-    .state-ok .status-headline { color: var(--ok-text); }
-    .state-no .status-headline { color: var(--no-text); }
-    .state-hol .status-headline { color: var(--hol-text); }
-    .state-wknd .status-headline { color: var(--wknd-text); }
+    .state-neutral .status-state-line { color: var(--text-main); }
+    .state-ok .status-state-line { color: var(--ok-text); }
+    .state-no .status-state-line { color: var(--no-text); }
+    .state-wknd .status-state-line { color: var(--wknd-text); }
 
     .status-detail {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-sub);
-      margin-top: 4px;
-      font-weight: 500;
+      font-weight: 600;
+      line-height: 1.3;
+      word-break: keep-all;
     }
 
-    .weekly-section {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
+    /* Weekly Summary Card */
     .weekly-meta {
       display: flex;
       align-items: center;
@@ -493,7 +454,7 @@
     }
 
     .week-col {
-      background-color: var(--bg-card);
+      background-color: var(--bg-subtle-soft);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 8px 4px;
@@ -534,7 +495,7 @@
       margin-top: 2px;
     }
 
-    /* 6-Week Calendar */
+    /* 6-Week Compact Calendar */
     .legend-row {
       display: flex;
       flex-wrap: wrap;
@@ -557,23 +518,6 @@
       height: 9px;
       border-radius: 3px;
       background-color: #f43f5e;
-      display: inline-block;
-    }
-
-    .dot-amber {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      background-color: #f59e0b;
-      display: inline-block;
-    }
-
-    .dot-blue {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      border: 1.5px solid #2563eb;
-      background-color: var(--brand-tint);
       display: inline-block;
     }
 
@@ -813,6 +757,14 @@
       background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
     }
 
+    .alarm-desc-below {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
     /* Action Buttons */
     .action-grid {
       display: grid;
@@ -1022,7 +974,6 @@
         <div class="brand-badge">T5</div>
         <div>
           <h1 class="brand-title">트랜시스 5부제</h1>
-          <p class="brand-sub">매월 첫 번째 월요일 요일 변경</p>
         </div>
       </div>
       <button type="button" id="themeBtn" class="theme-btn" aria-label="라이트/다크 모드 전환">🌙</button>
@@ -1035,62 +986,65 @@
     <section id="selectorSection" class="selector-section needs-selection" aria-label="내 차번호 끝자리 선택">
       <div class="selector-label">내 차번호 끝자리</div>
       <div class="segment-box segment-5" role="group">
-        <button type="button" class="seg-btn" data-group="0">1, 6</button>
-        <button type="button" class="seg-btn" data-group="1">2, 7</button>
-        <button type="button" class="seg-btn" data-group="2">3, 8</button>
-        <button type="button" class="seg-btn" data-group="3">4, 9</button>
-        <button type="button" class="seg-btn" data-group="4">5, 0</button>
+        <button type="button" class="seg-btn" data-group="0">1,6</button>
+        <button type="button" class="seg-btn" data-group="1">2,7</button>
+        <button type="button" class="seg-btn" data-group="2">3,8</button>
+        <button type="button" class="seg-btn" data-group="3">4,9</button>
+        <button type="button" class="seg-btn" data-group="4">5,0</button>
       </div>
     </section>
 
-    <!-- Today / Tomorrow Toggle -->
-    <section class="segment-box segment-2" role="group" aria-label="오늘 내일 전환">
-      <button type="button" id="btnToday" class="seg-btn active">
-        <span class="toggle-sub">오늘</span>
-        <span id="labelToday" class="toggle-date">--월 --일 (-)</span>
-      </button>
-      <button type="button" id="btnTomorrow" class="seg-btn">
-        <span class="toggle-sub">내일</span>
-        <span id="labelTomorrow" class="toggle-date">--월 --일 (-)</span>
-      </button>
-    </section>
-
-    <!-- Main Status Card -->
-    <section id="statusCard" class="card status-card state-neutral">
-      <div class="status-banner">
-        <div id="statusIcon" class="status-dot-wrap">🚗</div>
-        <div>
-          <h2 id="statusHeadline" class="status-headline">내 차번호 끝자리를 선택해 주세요.</h2>
-          <p id="statusDetail" class="status-detail">차량 번호를 선택하면 오늘의 5부제 여부와 맞춤 일정이 표시됩니다.</p>
+    <!-- Dual Split Status Card (오늘 & 내일 side-by-side) -->
+    <section class="dual-status-grid" aria-label="오늘과 내일 5부제 여부">
+      <div id="statusCardToday" class="status-half state-neutral">
+        <div class="status-top-row">
+          <span id="statusEmojiToday" class="status-emoji">⚪</span>
+          <div class="status-text-col">
+            <span id="statusDayToday" class="status-day-line">오늘</span>
+            <span id="statusStateToday" class="status-state-line">선택대기</span>
+          </div>
         </div>
+        <p id="statusDetailToday" class="status-detail">끝자리를 선택해주세요.</p>
       </div>
 
-      <div class="weekly-section">
-        <div class="weekly-meta">
-          <span class="weekly-label">해당 주간 5부제 요일표</span>
-          <span id="weeklyRuleLabel" class="weekly-rule">매월 첫 월요일 변경</span>
+      <div id="statusCardTomorrow" class="status-half state-neutral">
+        <div class="status-top-row">
+          <span id="statusEmojiTomorrow" class="status-emoji">⚪</span>
+          <div class="status-text-col">
+            <span id="statusDayTomorrow" class="status-day-line">내일</span>
+            <span id="statusStateTomorrow" class="status-state-line">선택대기</span>
+          </div>
         </div>
-        <div class="weekly-grid">
-          <div id="wCol1" class="week-col">
-            <div class="week-day-name">월</div>
-            <div id="wNum1" class="week-day-nums">1, 6</div>
-          </div>
-          <div id="wCol2" class="week-col">
-            <div class="week-day-name">화</div>
-            <div id="wNum2" class="week-day-nums">2, 7</div>
-          </div>
-          <div id="wCol3" class="week-col">
-            <div class="week-day-name">수</div>
-            <div id="wNum3" class="week-day-nums">3, 8</div>
-          </div>
-          <div id="wCol4" class="week-col">
-            <div class="week-day-name">목</div>
-            <div id="wNum4" class="week-day-nums">4, 9</div>
-          </div>
-          <div id="wCol5" class="week-col">
-            <div class="week-day-name">금</div>
-            <div id="wNum5" class="week-day-nums">5, 0</div>
-          </div>
+        <p id="statusDetailTomorrow" class="status-detail">끝자리를 선택해주세요.</p>
+      </div>
+    </section>
+
+    <!-- Weekly 5-Buje Table -->
+    <section class="card">
+      <div class="weekly-meta">
+        <span class="weekly-label">이번 주 5부제</span>
+        <span id="weeklyRuleLabel" class="weekly-rule">매월 첫 월요일 변경</span>
+      </div>
+      <div class="weekly-grid">
+        <div id="wCol1" class="week-col">
+          <div class="week-day-name">월</div>
+          <div id="wNum1" class="week-day-nums">1,6</div>
+        </div>
+        <div id="wCol2" class="week-col">
+          <div class="week-day-name">화</div>
+          <div id="wNum2" class="week-day-nums">2,7</div>
+        </div>
+        <div id="wCol3" class="week-col">
+          <div class="week-day-name">수</div>
+          <div id="wNum3" class="week-day-nums">3,8</div>
+        </div>
+        <div id="wCol4" class="week-col">
+          <div class="week-day-name">목</div>
+          <div id="wNum4" class="week-day-nums">4,9</div>
+        </div>
+        <div id="wCol5" class="week-col">
+          <div class="week-day-name">금</div>
+          <div id="wNum5" class="week-day-nums">5,0</div>
         </div>
       </div>
     </section>
@@ -1099,13 +1053,9 @@
     <section class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">다음 5부제 6주치 달력</h2>
-          <p class="card-desc">일~토 전체 기준 · 매월 첫째 월요일 요일 변경 반영</p>
+          <h2 class="card-title">5부제 달력</h2>
+          <p class="card-desc">매월 첫째 월요일 요일 변경</p>
         </div>
-      </div>
-
-      <div class="legend-row">
-        <span class="legend-item"><span class="dot-red"></span>5부제 제한</span>
       </div>
 
       <div class="cal-weekdays">
@@ -1125,8 +1075,7 @@
     <section class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">📅 5부제 캘린더 알림 받기</h2>
-          <p id="alarmCardDesc" class="card-desc">공휴일·면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다<br />회사 사정에 따라 실제 5부제 운영과 다를 수 있습니다.</p>
+          <h2 class="card-title">📅 캘린더로 알림 받기</h2>
         </div>
       </div>
 
@@ -1157,6 +1106,8 @@
         <button type="button" id="downloadIcsBtn" class="alarm-download-btn">
           <span id="downloadIcsBtnText">6개월 치 캘린더(.ics) 다운로드</span>
         </button>
+
+        <p id="alarmCardDesc" class="alarm-desc-below">공휴일·면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다.<br>회사 사정에 따라 5부제 운영 일정이 변경될 수 있습니다.</p>
       </div>
     </section>
 
@@ -1209,8 +1160,7 @@
       var STORAGE_ALARM_KEY = 'transys5_alarm_min';
       var STORAGE_MONTHS_KEY = 'transys5_alarm_months';
 
-      // Initial load: respect saved preference in localStorage;
-      // if none exists, follow the device/OS color scheme (prefers-color-scheme: dark).
+      // Theme init: follow saved preference, otherwise match device OS color scheme
       try {
         var savedTheme = window.localStorage.getItem(STORAGE_THEME_KEY);
         if (savedTheme === 'dark') {
@@ -1302,7 +1252,7 @@
 
       var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
-      // 2026, 2027, 2028 대한민국 법정 공휴일 및 대체공휴일
+      // 2026, 2027, 2028 South Korean Public Holidays & Substitute Holidays
       var HOLIDAYS = {
         // 2026
         '2026-01-01': '신정',
@@ -1365,7 +1315,6 @@
 
       var appState = {
         selectedGroup: null,
-        viewMode: 'today',
         deferredPrompt: null,
         toastTimer: null
       };
@@ -1472,7 +1421,6 @@
           holidayName: holidayName,
           restrictedGroupId: restrictedGroupId,
           isMyRestricted: isMyRestricted,
-          isRotChange: schInfo.effective.isChangeDay,
           weekdayName: WEEKDAYS[dow],
           effective: schInfo.effective,
           schedule: schInfo.schedule
@@ -1712,7 +1660,7 @@
         var descEl = document.getElementById('alarmCardDesc');
         var btnTextEl = document.getElementById('downloadIcsBtnText');
         if (descEl) {
-          descEl.innerHTML = '공휴일·면제일을 제외한 향후 ' + months + '개월 5부제 제한일만 등록됩니다<br />회사 사정에 따라 실제 5부제 운영과 다를 수 있습니다.';
+          descEl.innerHTML = '공휴일·면제일을 제외한 향후 ' + months + '개월 5부제 제한일만 등록됩니다.<br>회사 사정에 따라 5부제 운영 일정이 변경될 수 있습니다.';
         }
         if (btnTextEl) {
           btnTextEl.textContent = months + '개월 치 캘린더(.ics) 다운로드';
@@ -1780,7 +1728,7 @@
               lines.push('DTSTART;VALUE=DATE:' + dtStart);
               lines.push('DTEND;VALUE=DATE:' + dtEnd);
               lines.push('SUMMARY:[5부제] 차량 운행 제한 (끝자리 ' + groupCompact + ')');
-              lines.push('DESCRIPTION:트랜시스 차량 5부제 운행 제한일입니다. (매월 첫 번째 월요일 요일 변경 / 회사 사정에 따라 실제 5부제 운영과 다를 수 있습니다.)');
+              lines.push('DESCRIPTION:트랜시스 차량 5부제 운행 제한일입니다. (매월 첫 번째 월요일 요일 변경 / 회사 사정에 따라 5부제 운영 일정이 변경될 수 있습니다.)');
               lines.push('TRANSP:TRANSPARENT');
               lines.push('BEGIN:VALARM');
               lines.push('ACTION:DISPLAY');
@@ -1812,6 +1760,44 @@
       }
 
       /* ---------- Rendering ---------- */
+      function renderStatusHalf(cardEl, emojiEl, dayEl, stateEl, detailEl, dayPrefix, st) {
+        if (!cardEl || !emojiEl || !dayEl || !stateEl || !detailEl) return;
+        var dayLabelWithWeekday = dayPrefix + '(' + st.weekdayName + ')';
+
+        cardEl.classList.remove('state-neutral', 'state-ok', 'state-no', 'state-wknd');
+        dayEl.textContent = dayLabelWithWeekday;
+
+        if (appState.selectedGroup === null) {
+          cardEl.classList.add('state-neutral');
+          emojiEl.textContent = '⚪';
+          stateEl.textContent = '선택대기';
+          detailEl.textContent = '끝자리를 선택해주세요.';
+          return;
+        }
+
+        if (st.isWeekend) {
+          cardEl.classList.add('state-wknd');
+          emojiEl.textContent = '🔵';
+          stateEl.textContent = '휴무';
+          detailEl.textContent = '5부제 미적용';
+        } else if (st.holidayName) {
+          cardEl.classList.add('state-wknd');
+          emojiEl.textContent = '🔵';
+          stateEl.textContent = '공휴일';
+          detailEl.textContent = '5부제 미적용';
+        } else if (st.isMyRestricted) {
+          cardEl.classList.add('state-no');
+          emojiEl.textContent = '🔴';
+          stateEl.textContent = '주차불가';
+          detailEl.textContent = '제한번호 [' + GROUPS[appState.selectedGroup].compact + ']';
+        } else {
+          cardEl.classList.add('state-ok');
+          emojiEl.textContent = '🟢';
+          stateEl.textContent = '주차가능';
+          detailEl.textContent = '제한번호 [' + GROUPS[st.restrictedGroupId].compact + ']';
+        }
+      }
+
       function renderSixWeekCalendar(todayObj) {
         var calEl = document.getElementById('calendarGrid');
         if (!calEl) return;
@@ -1908,88 +1894,45 @@
         var today = new Date();
         var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
 
-        var labelToday = document.getElementById('labelToday');
-        var labelTomorrow = document.getElementById('labelTomorrow');
-        if (labelToday) {
-          labelToday.textContent = (today.getMonth() + 1) + '월 ' + today.getDate() + '일 (' + WEEKDAYS[today.getDay()] + ')';
-        }
-        if (labelTomorrow) {
-          labelTomorrow.textContent = (tomorrow.getMonth() + 1) + '월 ' + tomorrow.getDate() + '일 (' + WEEKDAYS[tomorrow.getDay()] + ')';
-        }
+        var stToday = evaluateDay(today, appState.selectedGroup);
+        var stTomorrow = evaluateDay(tomorrow, appState.selectedGroup);
 
-        var btnToday = document.getElementById('btnToday');
-        var btnTomorrow = document.getElementById('btnTomorrow');
-        if (btnToday && btnTomorrow) {
-          if (appState.viewMode === 'today') {
-            btnToday.classList.add('active');
-            btnTomorrow.classList.remove('active');
-          } else {
-            btnToday.classList.remove('active');
-            btnTomorrow.classList.add('active');
-          }
-        }
+        renderStatusHalf(
+          document.getElementById('statusCardToday'),
+          document.getElementById('statusEmojiToday'),
+          document.getElementById('statusDayToday'),
+          document.getElementById('statusStateToday'),
+          document.getElementById('statusDetailToday'),
+          '오늘',
+          stToday
+        );
 
-        var targetDate = appState.viewMode === 'tomorrow' ? tomorrow : today;
-        var dayPrefix = appState.viewMode === 'tomorrow' ? '내일' : '오늘';
-        var st = evaluateDay(targetDate, appState.selectedGroup);
-        var dayLabelWithWeekday = dayPrefix + '(' + st.weekdayName + ')';
-
-        var statusCard = document.getElementById('statusCard');
-        var statusIcon = document.getElementById('statusIcon');
-        var statusHeadline = document.getElementById('statusHeadline');
-        var statusDetail = document.getElementById('statusDetail');
-
-        if (appState.selectedGroup === null) {
-          if (statusCard && statusIcon && statusHeadline && statusDetail) {
-            statusCard.classList.remove('state-ok', 'state-no', 'state-hol', 'state-wknd');
-            statusCard.classList.add('state-neutral');
-            statusIcon.textContent = '🚗';
-            statusHeadline.textContent = '내 차번호 끝자리를 선택해 주세요.';
-            statusDetail.textContent = dayLabelWithWeekday + '의 5부제 여부와 맞춤 일정이 표시됩니다.';
-          }
-        } else {
-          if (statusCard && statusIcon && statusHeadline && statusDetail) {
-            statusCard.classList.remove('state-neutral', 'state-ok', 'state-no', 'state-hol', 'state-wknd');
-            if (st.isWeekend) {
-              statusCard.classList.add('state-wknd');
-              statusIcon.textContent = '🔵';
-              statusHeadline.textContent = dayLabelWithWeekday + '은 휴무';
-              statusDetail.textContent = dayLabelWithWeekday + '은 주말로 5부제가 미적용됩니다.';
-            } else if (st.holidayName) {
-              statusCard.classList.add('state-wknd');
-              statusIcon.textContent = '🔵';
-              statusHeadline.textContent = dayLabelWithWeekday + '은 공휴일';
-              statusDetail.textContent = dayLabelWithWeekday + '은 공휴일로 5부제가 미적용됩니다.';
-            } else if (st.isMyRestricted) {
-              statusCard.classList.add('state-no');
-              statusIcon.textContent = '🔴';
-              statusHeadline.textContent = dayLabelWithWeekday + '은 주차불가';
-              statusDetail.textContent = dayLabelWithWeekday + ' 제한번호는 [' + GROUPS[appState.selectedGroup].compact + '] 입니다.';
-            } else {
-              statusCard.classList.add('state-ok');
-              statusIcon.textContent = '🟢';
-              statusHeadline.textContent = dayLabelWithWeekday + '은 주차가능';
-              statusDetail.textContent = dayLabelWithWeekday + ' 제한번호는 [' + GROUPS[st.restrictedGroupId].compact + '] 입니다.';
-            }
-          }
-        }
+        renderStatusHalf(
+          document.getElementById('statusCardTomorrow'),
+          document.getElementById('statusEmojiTomorrow'),
+          document.getElementById('statusDayTomorrow'),
+          document.getElementById('statusStateTomorrow'),
+          document.getElementById('statusDetailTomorrow'),
+          '내일',
+          stTomorrow
+        );
 
         var weeklyRuleLabel = document.getElementById('weeklyRuleLabel');
         if (weeklyRuleLabel) {
-          var sm = st.effective.startDate;
-          weeklyRuleLabel.textContent = (st.effective.monthIndex + 1) + '월 기준 (' + (sm.getMonth() + 1) + '/' + sm.getDate() + '~)';
+          var sm = stToday.effective.startDate;
+          weeklyRuleLabel.textContent = (stToday.effective.monthIndex + 1) + '월 기준 (' + (sm.getMonth() + 1) + '/' + sm.getDate() + '~)';
         }
 
         for (var wd = 1; wd <= 5; wd++) {
-          var gId = st.schedule[wd];
+          var gId = stToday.schedule[wd];
           var colEl = document.getElementById('wCol' + wd);
           var numEl = document.getElementById('wNum' + wd);
-          if (numEl) numEl.textContent = GROUPS[gId].label;
+          if (numEl) numEl.textContent = GROUPS[gId].compact;
           if (colEl) {
             colEl.classList.remove('my-col', 'target-col');
             if (appState.selectedGroup !== null && gId === appState.selectedGroup) {
               colEl.classList.add('my-col');
-            } else if (targetDate.getDay() === wd) {
+            } else if (today.getDay() === wd) {
               colEl.classList.add('target-col');
             }
           }
@@ -2019,22 +1962,6 @@
                 renderAll();
               }
             } catch (e) {}
-          });
-        }
-
-        var btnToday = document.getElementById('btnToday');
-        if (btnToday) {
-          btnToday.addEventListener('click', function () {
-            appState.viewMode = 'today';
-            renderAll();
-          });
-        }
-
-        var btnTomorrow = document.getElementById('btnTomorrow');
-        if (btnTomorrow) {
-          btnTomorrow.addEventListener('click', function () {
-            appState.viewMode = 'tomorrow';
-            renderAll();
           });
         }
 
