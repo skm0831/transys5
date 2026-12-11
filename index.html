@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0F2942" />
+  <meta name="description" content="끝번호 한 번만 선택하면 5부제 조회부터 달력·알림까지 한 번에" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="트랜시스 5부제" />
   <meta property="og:title" content="트랜시스 5부제" />
-  <meta property="og:description" content="오늘·내일 차량 5부제 운행 가능 여부, 6주치 달력 및 맞춤형 캘린더 알림 간편 등록" />
+  <meta property="og:description" content="끝번호 한 번만 선택하면 5부제 조회부터 달력·알림까지 한 번에" />
   <meta property="og:type" content="website" />
   <title>트랜시스 5부제</title>
 
@@ -162,13 +163,6 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-sub);
-      margin-top: 2px;
     }
 
     .theme-btn {
@@ -496,31 +490,6 @@
     }
 
     /* 6-Week Compact Calendar */
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot-red {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      background-color: #f43f5e;
-      display: inline-block;
-    }
-
     .cal-weekdays {
       display: grid;
       grid-template-columns: 0.62fr repeat(5, 1fr) 0.62fr;
@@ -1462,7 +1431,7 @@
             var manifestObj = {
               name: '트랜시스 5부제',
               short_name: '트랜시스 5부제',
-              description: '오늘·내일 차량 5부제 운행 가능 여부 및 6주치 달력 조회',
+              description: '끝번호 한 번만 선택하면 5부제 조회부터 달력·알림까지 한 번에',
               start_url: './',
               display: 'standalone',
               background_color: '#f4f6f9',
@@ -1632,7 +1601,7 @@
           if (navigator.share) {
             navigator.share({
               title: '트랜시스 5부제',
-              text: '오늘·내일 차량 5부제 운행 가능 여부와 6주치 달력을 확인하세요.',
+              text: '끝번호 한 번만 선택하면 5부제 조회부터 달력·알림까지 한 번에',
               url: shareUrl
             }).catch(function (err) {
               if (!err || err.name !== 'AbortError') {
