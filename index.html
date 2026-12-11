@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="트랜시스 5부제" />
   <meta property="og:title" content="트랜시스 5부제 조회" />
-  <meta property="og:description" content="오늘·내일 차량 5부제 운행 가능 여부, 6주치 달력 및 6개월 치 캘린더 알림 간편 등록" />
+  <meta property="og:description" content="오늘·내일 차량 5부제 운행 가능 여부, 6주치 달력 및 맞춤형 캘린더 알림 간편 등록" />
   <meta property="og:type" content="website" />
   <title>트랜시스 5부제 조회</title>
 
@@ -131,6 +131,36 @@
       cursor: default;
     }
 
+    /* KakaoTalk Top Retry Banner (Android fallback) */
+    .kakao-banner {
+      display: none;
+      background-color: #fee500;
+      color: #191919;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .kakao-banner.show {
+      display: flex;
+    }
+
+    .kakao-banner-btn {
+      background-color: #191919;
+      color: #fee500;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -199,6 +229,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
+    /* Layout Container */
     .main-container {
       width: 100%;
       max-width: 480px;
@@ -239,17 +270,7 @@
       margin-top: 2px;
     }
 
-    .saved-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background-color: var(--ok-badge);
-      color: var(--ok-text);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
+    /* Segmented Toggles (End-number & Today/Tomorrow) */
     .segment-box {
       display: grid;
       gap: 6px;
@@ -299,53 +320,10 @@
     }
 
     html.dark .seg-btn.active {
-      color: #e2e8f0;
       background-color: #2b384b;
+      color: #e2e8f0;
       border-color: rgba(255, 255, 255, 0.08);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-    }
-
-    .compact-selector-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .compact-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      padding-left: 4px;
-    }
-
-    .segment-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .seg-btn {
-      padding: 11px 4px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-sub);
-      text-align: center;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .seg-btn.active {
-      background-color: var(--bg-card);
-      color: var(--brand-navy);
-      font-weight: 800;
-      box-shadow: var(--shadow-seg);
-    }
-
-    html.dark .seg-btn.active {
-      color: #ffffff;
-      background-color: #2563eb;
     }
 
     .toggle-sub {
@@ -361,6 +339,7 @@
       letter-spacing: -0.02em;
     }
 
+    /* Status Card */
     .status-card {
       border-width: 1.5px;
     }
@@ -510,6 +489,7 @@
       margin-top: 2px;
     }
 
+    /* 6-Week Calendar */
     .legend-row {
       display: flex;
       flex-wrap: wrap;
@@ -563,20 +543,20 @@
       color: var(--text-sub);
     }
 
-    .cal-weekdays .wd-sat {
-      color: #2563eb;
-    }
-
-    html.dark .cal-weekdays .wd-sat {
-      color: #60a5fa;
-    }
-
     .cal-weekdays .wd-sun {
       color: #e11d48;
     }
 
     html.dark .cal-weekdays .wd-sun {
       color: #fb7185;
+    }
+
+    .cal-weekdays .wd-sat {
+      color: #2563eb;
+    }
+
+    html.dark .cal-weekdays .wd-sat {
+      color: #60a5fa;
     }
 
     .cal-weeks {
@@ -653,10 +633,25 @@
       gap: 2px;
     }
 
+    .cal-cell.is-weekend .cal-top {
+      justify-content: center;
+      width: 100%;
+    }
+
     .cal-date {
       font-size: 10px;
       font-weight: 800;
       color: var(--text-main);
+    }
+
+    .cal-date.sun-text,
+    .cal-date.hol-text {
+      color: #e11d48;
+    }
+
+    html.dark .cal-date.sun-text,
+    html.dark .cal-date.hol-text {
+      color: #fb7185;
     }
 
     .cal-date.sat-text {
@@ -667,20 +662,13 @@
       color: #60a5fa;
     }
 
-    .cal-date.hol-text {
-      color: #e11d48;
-    }
-
-    html.dark .cal-date.hol-text {
-      color: #fb7185;
-    }
-
     .badge-mini {
       font-size: 8px;
       font-weight: 800;
       padding: 1px 3px;
       border-radius: 4px;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .badge-today {
@@ -743,82 +731,7 @@
       margin-top: 3px;
     }
 
-    .cal-date.hol-text {
-      color: #e11d48;
-    }
-
-    html.dark .cal-date.hol-text {
-      color: #fb7185;
-    }
-
-    .badge-mini {
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 4px;
-      border-radius: 4px;
-      line-height: 1.2;
-    }
-
-    .badge-today {
-      background-color: var(--brand-navy);
-      color: #ffffff;
-    }
-
-    html.dark .badge-today {
-      background-color: #2563eb;
-    }
-
-    .badge-change {
-      background-color: rgba(37, 99, 235, 0.16);
-      color: #1d4ed8;
-    }
-
-    html.dark .badge-change {
-      background-color: rgba(59, 130, 246, 0.25);
-      color: #93c5fd;
-    }
-
-    .cal-status-pill {
-      margin-top: 4px;
-      padding: 3px 2px;
-      border-radius: 7px;
-      font-size: 10px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.15;
-    }
-
-    .pill-5buje {
-      background-color: #e11d48;
-      color: #ffffff;
-    }
-
-    .pill-exempt {
-      background-color: rgba(245, 158, 11, 0.24);
-      color: var(--hol-text);
-    }
-
-    .pill-holiday {
-      background-color: var(--bg-subtle);
-      color: #e11d48;
-      font-size: 9px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    html.dark .pill-holiday {
-      color: #fda4af;
-    }
-
-    .pill-normal {
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 600;
-      text-align: center;
-      margin-top: 4px;
-    }
-
+    /* Calendar Export Card */
     .alarm-controls {
       display: flex;
       flex-direction: column;
@@ -888,6 +801,7 @@
       line-height: 1.4;
     }
 
+    /* Action Buttons */
     .action-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -936,6 +850,7 @@
       padding: 0 16px 24px;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1059,6 +974,7 @@
       background-color: #2563eb;
     }
 
+    /* Toast */
     .toast-msg {
       position: fixed;
       bottom: 24px;
@@ -1088,6 +1004,12 @@
 </head>
 <body>
 
+  <!-- KakaoTalk Android Fallback Banner -->
+  <div id="kakaoBanner" class="kakao-banner" role="alert">
+    <span>카톡에서는 홈 화면 추가·캘린더 등록이 제한됩니다.</span>
+    <button type="button" id="kakaoOpenExternalBtn" class="kakao-banner-btn">외부 브라우저로 열기</button>
+  </div>
+
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-wrap">
@@ -1103,35 +1025,35 @@
 
   <main class="main-container">
 
-    <section class="compact-selector-wrap" aria-label="차량 끝자리 선택">
-      <div class="compact-label">내 차 끝자리</div>
-      <div class="segment-box segment-5" role="group" aria-label="차량 끝자리 선택">
-        <button type="button" class="seg-btn active" data-group="0">1, 6</button>
-        <button type="button" class="seg-btn" data-group="1">2, 7</button>
-        <button type="button" class="seg-btn" data-group="2">3, 8</button>
-        <button type="button" class="seg-btn" data-group="3">4, 9</button>
-        <button type="button" class="seg-btn" data-group="4">5, 0</button>
-      </div>
+    <!-- Compact Vehicle End-Number Selector -->
+    <section class="segment-box segment-5" role="group" aria-label="차량 끝자리 선택">
+      <button type="button" class="seg-btn active" data-group="0">1, 6</button>
+      <button type="button" class="seg-btn" data-group="1">2, 7</button>
+      <button type="button" class="seg-btn" data-group="2">3, 8</button>
+      <button type="button" class="seg-btn" data-group="3">4, 9</button>
+      <button type="button" class="seg-btn" data-group="4">5, 0</button>
     </section>
 
+    <!-- Today / Tomorrow Toggle -->
     <section class="segment-box segment-2" role="group" aria-label="오늘 내일 전환">
       <button type="button" id="btnToday" class="seg-btn active">
         <span class="toggle-sub">오늘</span>
-        <span id="labelToday" class="toggle-date">12월 12일 (토)</span>
+        <span id="labelToday" class="toggle-date">--월 --일 (-)</span>
       </button>
       <button type="button" id="btnTomorrow" class="seg-btn">
         <span class="toggle-sub">내일</span>
-        <span id="labelTomorrow" class="toggle-date">12월 13일 (일)</span>
+        <span id="labelTomorrow" class="toggle-date">--월 --일 (-)</span>
       </button>
     </section>
 
+    <!-- Main Status Card -->
     <section id="statusCard" class="card status-card state-wknd">
       <div class="status-banner">
         <div id="statusIcon" class="status-dot-wrap">🔵</div>
         <div>
           <span id="statusTag" class="status-tag">내 차 끝자리 (1, 6)</span>
-          <h2 id="statusHeadline" class="status-headline">주말 휴무 (5부제 미적용)</h2>
-          <p id="statusDetail" class="status-detail">토·일요일에는 차량 5부제가 시행되지 않습니다.</p>
+          <h2 id="statusHeadline" class="status-headline">확인 중...</h2>
+          <p id="statusDetail" class="status-detail">5부제 정보를 불러오고 있습니다.</p>
         </div>
       </div>
 
@@ -1165,6 +1087,7 @@
       </div>
     </section>
 
+    <!-- 6-Week Look-ahead Calendar -->
     <section class="card">
       <div class="card-header">
         <div>
@@ -1192,15 +1115,28 @@
       <div id="calendarGrid" class="cal-weeks"></div>
     </section>
 
+    <!-- Customizable .ics Calendar Export Card -->
     <section class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">📅 6개월 치 5부제 캘린더 알림 받기</h2>
-          <p class="card-desc">공휴일 면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다</p>
+          <h2 class="card-title">📅 5부제 캘린더 알림 받기</h2>
+          <p id="alarmCardDesc" class="card-desc">공휴일 면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다</p>
         </div>
       </div>
 
       <div class="alarm-controls">
+        <div class="alarm-select-wrap">
+          <label for="alarmMonthsSelect" class="alarm-label">등록 기간</label>
+          <select id="alarmMonthsSelect" class="alarm-select">
+            <option value="1">1개월</option>
+            <option value="3">3개월</option>
+            <option value="6" selected>6개월</option>
+            <option value="9">9개월</option>
+            <option value="12">12개월</option>
+            <option value="24">24개월</option>
+          </select>
+        </div>
+
         <div class="alarm-select-wrap">
           <label for="alarmTimeSelect" class="alarm-label">알림 울림 시간</label>
           <select id="alarmTimeSelect" class="alarm-select">
@@ -1219,13 +1155,14 @@
         </div>
 
         <button type="button" id="downloadIcsBtn" class="alarm-download-btn">
-          <span>6개월 치 캘린더(.ics) 다운로드</span>
+          <span id="downloadIcsBtnText">6개월 치 캘린더(.ics) 다운로드</span>
         </button>
 
         <p class="alarm-notice">※ 회사 사정에 따라 5부제 사이클이 바뀔 수 있습니다.</p>
       </div>
     </section>
 
+    <!-- Share & Add to Home Screen -->
     <section class="action-grid">
       <button type="button" id="shareAppBtn" class="action-btn btn-primary">
         <span>🔗 링크 공유하기</span>
@@ -1241,6 +1178,7 @@
     매월 첫 번째 월요일 요일 변경 · 주말(토·일) 및 공휴일 5부제 미적용
   </footer>
 
+  <!-- Install / KakaoTalk iOS Guide Modal -->
   <div id="installModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
@@ -1261,6 +1199,7 @@
     </div>
   </div>
 
+  <!-- Toast -->
   <div id="toastMsg" class="toast-msg"></div>
 
   <script>
@@ -1270,6 +1209,79 @@
       var STORAGE_GROUP_KEY = 'transys5_group';
       var STORAGE_THEME_KEY = 'transys5_theme';
       var STORAGE_ALARM_KEY = 'transys5_alarm_min';
+      var STORAGE_MONTHS_KEY = 'transys5_alarm_months';
+
+      // Initial load: ALWAYS light mode by default, ignoring OS prefers-color-scheme.
+      // Switch to dark mode ONLY if user explicitly saved 'dark'.
+      try {
+        if (window.localStorage.getItem(STORAGE_THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('dark');
+      }
+
+      /* ---------- KakaoTalk In-App Browser Detection ---------- */
+      function getUserAgentLower() {
+        try {
+          return (navigator.userAgent || '').toLowerCase();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function isKakaoInApp() {
+        return getUserAgentLower().indexOf('kakaotalk') !== -1;
+      }
+
+      function getDeviceType() {
+        var ua = getUserAgentLower();
+        if (/iphone|ipad|ipod/.test(ua)) return 'ios';
+        if (/android/.test(ua)) return 'android';
+        return 'desktop';
+      }
+
+      function openInExternalBrowserAndroid() {
+        try {
+          var targetUrl = window.location.href;
+          window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
+        } catch (e) {}
+      }
+
+      function showKakaoIosGuideModal() {
+        var title = document.getElementById('modalTitle');
+        var badge = document.getElementById('modalDeviceBadge');
+        var sub = document.getElementById('modalSubtitle');
+        var steps = document.getElementById('modalStepsContainer');
+        var modal = document.getElementById('installModal');
+        if (!title || !badge || !sub || !steps || !modal) return;
+
+        title.textContent = 'Safari로 열어주세요';
+        badge.textContent = 'iOS 카카오톡 브라우저';
+        sub.innerHTML = '카카오톡 내부에서는 <strong>캘린더(.ics) 등록</strong>과 <strong>홈 화면 추가</strong>가 제한됩니다. 아래 순서대로 Safari에서 열어주세요.';
+        steps.innerHTML =
+          '<div class="step-card"><span class="step-num">1</span><div>화면 우측 하단의 <strong>··· (더보기)</strong> 버튼을 터치하세요.</div></div>' +
+          '<div class="step-card"><span class="step-num">2</span><div>메뉴에서 <strong>다른 브라우저로 열기 (Safari)</strong>를 선택하세요.</div></div>' +
+          '<div class="step-card"><span class="step-num">3</span><div>Safari에서 <strong>공유(□↑) → 홈 화면에 추가</strong> 또는 <strong>캘린더 다운로드</strong>를 이용하시면 됩니다.</div></div>';
+        modal.classList.add('open');
+      }
+
+      function handleKakaoEscapeIfNeeded() {
+        if (!isKakaoInApp()) return false;
+        var device = getDeviceType();
+        if (device === 'android') {
+          var banner = document.getElementById('kakaoBanner');
+          if (banner) banner.classList.add('show');
+          openInExternalBrowserAndroid();
+          return true;
+        } else if (device === 'ios') {
+          showKakaoIosGuideModal();
+          return true;
+        }
+        return false;
+      }
 
       var GROUPS = [
         { id: 0, label: '1, 6', compact: '1,6' },
@@ -1281,7 +1293,7 @@
 
       var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
-      // 2026년 및 2027년 대한민국 법정 공휴일 및 대체공휴일
+      // 2026, 2027, 2028 대한민국 법정 공휴일 및 대체공휴일
       var HOLIDAYS = {
         // 2026
         '2026-01-01': '신정',
@@ -1323,7 +1335,23 @@
         '2027-10-09': '한글날',
         '2027-10-11': '대체공휴일',
         '2027-12-25': '성탄절',
-        '2027-12-27': '대체공휴일'
+        '2027-12-27': '대체공휴일',
+        // 2028
+        '2028-01-01': '신정',
+        '2028-01-26': '설날 연휴',
+        '2028-01-27': '설날',
+        '2028-01-28': '설날 연휴',
+        '2028-03-01': '삼일절',
+        '2028-05-02': '부처님오신날',
+        '2028-05-05': '어린이날',
+        '2028-06-06': '현충일',
+        '2028-08-15': '광복절',
+        '2028-10-02': '추석 연휴',
+        '2028-10-03': '추석',
+        '2028-10-04': '추석 연휴',
+        '2028-10-05': '대체공휴일',
+        '2028-10-09': '한글날',
+        '2028-12-25': '성탄절'
       };
 
       var appState = {
@@ -1333,7 +1361,7 @@
         toastTimer: null
       };
 
-      /* ---------- 안전 스토리지 헬퍼 ---------- */
+      /* ---------- Safe Storage ---------- */
       function safeGetStorage(key) {
         try {
           return window.localStorage.getItem(key);
@@ -1348,7 +1376,7 @@
         } catch (e) {}
       }
 
-      /* ---------- 날짜 유틸 ---------- */
+      /* ---------- Date Helpers ---------- */
       function pad2(num) {
         return num < 10 ? '0' + num : String(num);
       }
@@ -1374,7 +1402,8 @@
         return new Date(year, monthIndex, 1 + offset);
       }
 
-      /* ---------- 로테이션 계산 (기준: 2026년 12월 첫째 월요일 = 12/7 -> 월:1,6 화:2,7 수:3,8 목:4,9 금:5,0) ---------- */
+      /* ---------- Rotation Logic (Reverse order: Mon -> Fri -> Thu -> Wed -> Tue) ---------- */
+      // Base reference: 2026-12-07 (first Mon of Dec 2026) => Mon:1,6 Tue:2,7 Wed:3,8 Thu:4,9 Fri:5,0
       function getEffectiveMonthInfo(dateObj) {
         var y = dateObj.getFullYear();
         var m = dateObj.getMonth();
@@ -1404,9 +1433,6 @@
         var monthDiff = (eff.year - 2026) * 12 + (eff.monthIndex - 11);
         var shift = ((monthDiff % 5) + 5) % 5;
 
-        // 역순 이동: 월 -> 금 -> 목 -> 수 -> 화
-        // monthDiff=0 (2026-12): 월=0(1,6), 화=1(2,7), 수=2(3,8), 목=3(4,9), 금=4(5,0)
-        // monthDiff=1 (2027-01): 월=1(2,7), 화=2(3,8), 수=3(4,9), 목=4(5,0), 금=0(1,6)
         var schedule = {};
         for (var wd = 1; wd <= 5; wd++) {
           schedule[wd] = ((wd - 1) + shift) % 5;
@@ -1438,7 +1464,7 @@
         };
       }
 
-      /* ---------- PWA 아이콘 & 매니페스트 동적 설정 (샌드박스 안전) ---------- */
+      /* ---------- PWA Icons, Manifest & Service Worker ---------- */
       function setupAppIconsAndPWA() {
         try {
           var canvas = document.createElement('canvas');
@@ -1447,7 +1473,7 @@
           var ctx = canvas.getContext('2d');
           if (ctx) {
             ctx.fillStyle = '#0F2942';
-            if (ctx.roundRect) {
+            if (typeof ctx.roundRect === 'function') {
               ctx.beginPath();
               ctx.roundRect(0, 0, 192, 192, 42);
               ctx.fill();
@@ -1504,19 +1530,21 @@
         } catch (e) {}
       }
 
-      /* ---------- 토스트 ---------- */
+      /* ---------- Toast ---------- */
       function showToast(msg) {
-        var el = document.getElementById('toastMsg');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        if (appState.toastTimer) clearTimeout(appState.toastTimer);
-        appState.toastTimer = setTimeout(function () {
-          el.classList.remove('show');
-        }, 2600);
+        try {
+          var el = document.getElementById('toastMsg');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          if (appState.toastTimer) clearTimeout(appState.toastTimer);
+          appState.toastTimer = setTimeout(function () {
+            el.classList.remove('show');
+          }, 2600);
+        } catch (e) {}
       }
 
-      /* ---------- 테마 ---------- */
+      /* ---------- Theme ---------- */
       function updateThemeIcon() {
         var btn = document.getElementById('themeBtn');
         if (!btn) return;
@@ -1525,12 +1553,14 @@
       }
 
       function toggleTheme() {
-        var isDark = document.documentElement.classList.toggle('dark');
-        safeSetStorage(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
-        updateThemeIcon();
+        try {
+          var isDark = document.documentElement.classList.toggle('dark');
+          safeSetStorage(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
+          updateThemeIcon();
+        } catch (e) {}
       }
 
-      /* ---------- 설치 감지 & 모달 ---------- */
+      /* ---------- Device Detection & Install Modal ---------- */
       function isStandaloneMode() {
         try {
           return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -1538,13 +1568,6 @@
         } catch (e) {
           return false;
         }
-      }
-
-      function getDeviceType() {
-        var ua = (navigator.userAgent || '').toLowerCase();
-        if (/iphone|ipad|ipod/.test(ua)) return 'ios';
-        if (/android/.test(ua)) return 'android';
-        return 'desktop';
       }
 
       function updateInstallButtonUI() {
@@ -1564,9 +1587,15 @@
 
       function openInstallModal() {
         var device = getDeviceType();
+        var title = document.getElementById('modalTitle');
         var badge = document.getElementById('modalDeviceBadge');
+        var sub = document.getElementById('modalSubtitle');
         var steps = document.getElementById('modalStepsContainer');
-        if (!badge || !steps) return;
+        var modal = document.getElementById('installModal');
+        if (!title || !badge || !sub || !steps || !modal) return;
+
+        title.textContent = '홈 화면에 추가 안내';
+        sub.innerHTML = '바탕화면에 추가하면 남색 <strong>T5</strong> 앱 아이콘이 생성되어 일반 앱처럼 1초 만에 5부제를 확인할 수 있습니다.';
 
         if (device === 'ios') {
           badge.textContent = 'iPhone / iPad (Safari)';
@@ -1587,8 +1616,7 @@
             '<div class="step-card"><span class="step-num">2</span><div>스마트폰에서 접속하시면 홈 화면에 T5 앱으로 바로 추가할 수 있습니다.</div></div>';
         }
 
-        var modal = document.getElementById('installModal');
-        if (modal) modal.classList.add('open');
+        modal.classList.add('open');
       }
 
       function closeInstallModal() {
@@ -1597,8 +1625,11 @@
       }
 
       function handleInstallClick() {
-        if (appState.deferredPrompt) {
-          try {
+        if (handleKakaoEscapeIfNeeded()) {
+          return;
+        }
+        try {
+          if (appState.deferredPrompt) {
             appState.deferredPrompt.prompt();
             appState.deferredPrompt.userChoice.then(function (choice) {
               if (choice && choice.outcome === 'accepted') {
@@ -1609,12 +1640,12 @@
               openInstallModal();
             });
             return;
-          } catch (e) {}
-        }
+          }
+        } catch (e) {}
         openInstallModal();
       }
 
-      /* ---------- 링크 공유 ---------- */
+      /* ---------- Share Link ---------- */
       function fallbackCopy(text) {
         try {
           var ta = document.createElement('textarea');
@@ -1628,26 +1659,51 @@
           document.body.removeChild(ta);
           showToast('링크가 복사되었습니다! 카톡방에 붙여넣으세요.');
         } catch (e) {
-          showToast('주소창의 링크를 직접 복사해 주세요.');
+          showToast('주소창의 링크를 직접 복사해 공유해 주세요.');
         }
       }
 
       function shareApp() {
         var shareUrl = window.location.href;
-        if (navigator.share) {
-          navigator.share({
-            title: '트랜시스 5부제 조회',
-            text: '오늘·내일 차량 5부제 운행 가능 여부와 6주치 달력을 바로 확인하세요.',
-            url: shareUrl
-          }).catch(function () {
-            fallbackCopy(shareUrl);
-          });
-        } else {
-          fallbackCopy(shareUrl);
+        try {
+          if (navigator.share) {
+            navigator.share({
+              title: '트랜시스 5부제 조회',
+              text: '오늘·내일 차량 5부제 운행 가능 여부와 6주치 달력을 확인하세요.',
+              url: shareUrl
+            }).catch(function (err) {
+              if (!err || err.name !== 'AbortError') {
+                fallbackCopy(shareUrl);
+              }
+            });
+            return;
+          }
+        } catch (e) {}
+        fallbackCopy(shareUrl);
+      }
+
+      /* ---------- .ics Calendar Export ---------- */
+      function getSelectedMonths() {
+        var sel = document.getElementById('alarmMonthsSelect');
+        var val = sel ? parseInt(sel.value, 10) : 6;
+        if (isNaN(val) || [1, 3, 6, 9, 12, 24].indexOf(val) === -1) {
+          return 6;
+        }
+        return val;
+      }
+
+      function updateAlarmDurationUI() {
+        var months = getSelectedMonths();
+        var descEl = document.getElementById('alarmCardDesc');
+        var btnTextEl = document.getElementById('downloadIcsBtnText');
+        if (descEl) {
+          descEl.textContent = '공휴일 면제일을 제외한 향후 ' + months + '개월 5부제 제한일만 등록됩니다';
+        }
+        if (btnTextEl) {
+          btnTextEl.textContent = months + '개월 치 캘린더(.ics) 다운로드';
         }
       }
 
-      /* ---------- 6개월 치 .ics 다운로드 ---------- */
       function getAlarmTriggerFromMinutes(minVal) {
         var map = {
           '-120': '-PT2H',
@@ -1674,8 +1730,12 @@
           pad2(d.getUTCSeconds()) + 'Z';
       }
 
-      function downloadSixMonthICS() {
+      function downloadCalendarICS() {
+        if (handleKakaoEscapeIfNeeded()) {
+          return;
+        }
         try {
+          var months = getSelectedMonths();
           var sel = document.getElementById('alarmTimeSelect');
           var alarmMinutes = sel ? sel.value : '420';
           var triggerStr = getAlarmTriggerFromMinutes(alarmMinutes);
@@ -1684,6 +1744,7 @@
 
           var today = new Date();
           var cleanToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+          var endDate = new Date(cleanToday.getFullYear(), cleanToday.getMonth() + months, cleanToday.getDate());
 
           var lines = [
             'BEGIN:VCALENDAR',
@@ -1696,12 +1757,12 @@
           ];
 
           var count = 0;
-          for (var i = 0; i < 180; i++) {
-            var target = new Date(cleanToday.getFullYear(), cleanToday.getMonth(), cleanToday.getDate() + i);
-            var st = evaluateDay(target, appState.selectedGroup);
+          var cursor = new Date(cleanToday.getFullYear(), cleanToday.getMonth(), cleanToday.getDate());
+          while (cursor < endDate) {
+            var st = evaluateDay(cursor, appState.selectedGroup);
             if (st.isMyRestricted && !st.holidayName) {
-              var nextDay = new Date(target.getFullYear(), target.getMonth(), target.getDate() + 1);
-              var dtStart = toICSDate(target);
+              var nextDay = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
+              var dtStart = toICSDate(cursor);
               var dtEnd = toICSDate(nextDay);
               lines.push('BEGIN:VEVENT');
               lines.push('UID:transys-5buje-' + dtStart + '-' + appState.selectedGroup + '@transys5.pages.dev');
@@ -1719,6 +1780,7 @@
               lines.push('END:VEVENT');
               count++;
             }
+            cursor.setDate(cursor.getDate() + 1);
           }
           lines.push('END:VCALENDAR');
 
@@ -1726,27 +1788,26 @@
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'transys_5buje_6months.ics';
+          a.download = 'transys_5buje_' + months + 'months.ics';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           setTimeout(function () {
-            URL.revokeObjectURL(url);
+            try { URL.revokeObjectURL(url); } catch (e) {}
           }, 1500);
-          showToast('6개월 치 5부제 알림 파일이 생성되었습니다! (' + count + '일)');
+          showToast(months + '개월 치 5부제 알림 파일이 생성되었습니다! (' + count + '일)');
         } catch (e) {
           showToast('캘린더 파일 생성 중 오류가 발생했습니다.');
         }
       }
 
-      /* ---------- 렌더링 ---------- */
+      /* ---------- Rendering ---------- */
       function renderSixWeekCalendar(todayObj) {
         var calEl = document.getElementById('calendarGrid');
         if (!calEl) return;
 
         var cleanToday = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
         var dow = cleanToday.getDay();
-        // 현재 주 일요일 계산 (일=0 기준)
         var startSunday = new Date(
           cleanToday.getFullYear(),
           cleanToday.getMonth(),
@@ -1765,8 +1826,8 @@
             var st = evaluateDay(cellDate, appState.selectedGroup);
             var isToday = isSameDate(cellDate, cleanToday);
             var isPast = cellDate < cleanToday && !isToday;
-            var isSat = (cellDate.getDay() === 6);
             var isSun = (cellDate.getDay() === 0);
+            var isSat = (cellDate.getDay() === 6);
 
             var classes = ['cal-cell'];
             if (st.isWeekend) {
@@ -1786,7 +1847,7 @@
             var dateStr = showMonth ? ((cellDate.getMonth() + 1) + '/' + cellDate.getDate()) : String(cellDate.getDate());
             var dateClass = 'cal-date';
             if (st.holidayName || isSun) {
-              dateClass += ' hol-text';
+              dateClass += ' sun-text';
             } else if (isSat) {
               dateClass += ' sat-text';
             }
@@ -1835,11 +1896,6 @@
           }
         }
 
-        var savedBadge = document.getElementById('savedBadge');
-        if (savedBadge) {
-          savedBadge.textContent = GROUPS[appState.selectedGroup].label + ' 선택됨 · 자동 저장';
-        }
-
         var today = new Date();
         var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
 
@@ -1875,7 +1931,7 @@
         var statusHeadline = document.getElementById('statusHeadline');
         var statusDetail = document.getElementById('statusDetail');
 
-        if (statusCard) {
+        if (statusCard && statusIcon && statusHeadline && statusDetail) {
           statusCard.classList.remove('state-ok', 'state-no', 'state-hol', 'state-wknd');
           if (st.isWeekend) {
             statusCard.classList.add('state-wknd');
@@ -1932,20 +1988,27 @@
         renderSixWeekCalendar(today);
       }
 
-      /* ---------- 이벤트 바인딩 ---------- */
+      /* ---------- Event Bindings ---------- */
       function bindEvents() {
+        var kakaoRetryBtn = document.getElementById('kakaoOpenExternalBtn');
+        if (kakaoRetryBtn) {
+          kakaoRetryBtn.addEventListener('click', openInExternalBrowserAndroid);
+        }
+
         var themeBtn = document.getElementById('themeBtn');
         if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
         var groupBtns = document.querySelectorAll('[data-group]');
         for (var i = 0; i < groupBtns.length; i++) {
           groupBtns[i].addEventListener('click', function () {
-            var g = Number(this.getAttribute('data-group'));
-            if (!isNaN(g) && g >= 0 && g <= 4) {
-              appState.selectedGroup = g;
-              safeSetStorage(STORAGE_GROUP_KEY, g);
-              renderAll();
-            }
+            try {
+              var g = Number(this.getAttribute('data-group'));
+              if (!isNaN(g) && g >= 0 && g <= 4) {
+                appState.selectedGroup = g;
+                safeSetStorage(STORAGE_GROUP_KEY, g);
+                renderAll();
+              }
+            } catch (e) {}
           });
         }
 
@@ -1965,6 +2028,14 @@
           });
         }
 
+        var monthsSel = document.getElementById('alarmMonthsSelect');
+        if (monthsSel) {
+          monthsSel.addEventListener('change', function () {
+            safeSetStorage(STORAGE_MONTHS_KEY, this.value);
+            updateAlarmDurationUI();
+          });
+        }
+
         var alarmSel = document.getElementById('alarmTimeSelect');
         if (alarmSel) {
           alarmSel.addEventListener('change', function () {
@@ -1973,7 +2044,7 @@
         }
 
         var downloadBtn = document.getElementById('downloadIcsBtn');
-        if (downloadBtn) downloadBtn.addEventListener('click', downloadSixMonthICS);
+        if (downloadBtn) downloadBtn.addEventListener('click', downloadCalendarICS);
 
         var shareBtn = document.getElementById('shareAppBtn');
         if (shareBtn) shareBtn.addEventListener('click', shareApp);
@@ -1995,9 +2066,11 @@
         if (modalClose) modalClose.addEventListener('click', closeInstallModal);
 
         window.addEventListener('beforeinstallprompt', function (e) {
-          e.preventDefault();
-          appState.deferredPrompt = e;
-          updateInstallButtonUI();
+          try {
+            e.preventDefault();
+            appState.deferredPrompt = e;
+            updateInstallButtonUI();
+          } catch (err) {}
         });
 
         window.addEventListener('appinstalled', function () {
@@ -2007,40 +2080,42 @@
         });
       }
 
-      /* ---------- 초기화 ---------- */
+      /* ---------- Init ---------- */
       function initApp() {
-        setupAppIconsAndPWA();
-        updateInstallButtonUI();
-
-        var savedTheme = safeGetStorage(STORAGE_THEME_KEY);
-        var prefersDark = false;
         try {
-          prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        } catch (e) {}
+          setupAppIconsAndPWA();
+          updateInstallButtonUI();
+          updateThemeIcon();
 
-        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        updateThemeIcon();
-
-        var savedGroup = safeGetStorage(STORAGE_GROUP_KEY);
-        if (savedGroup !== null && savedGroup !== '') {
-          var parsed = parseInt(savedGroup, 10);
-          if (!isNaN(parsed) && parsed >= 0 && parsed <= 4) {
-            appState.selectedGroup = parsed;
+          var savedGroup = safeGetStorage(STORAGE_GROUP_KEY);
+          if (savedGroup !== null) {
+            var parsedGroup = parseInt(savedGroup, 10);
+            if (!isNaN(parsedGroup) && parsedGroup >= 0 && parsedGroup <= 4) {
+              appState.selectedGroup = parsedGroup;
+            }
           }
-        }
 
-        var savedAlarm = safeGetStorage(STORAGE_ALARM_KEY);
-        var alarmSel = document.getElementById('alarmTimeSelect');
-        if (savedAlarm !== null && alarmSel) {
-          alarmSel.value = savedAlarm;
-        }
+          var savedMonths = safeGetStorage(STORAGE_MONTHS_KEY);
+          var monthsSel = document.getElementById('alarmMonthsSelect');
+          if (savedMonths !== null && monthsSel) {
+            if (['1', '3', '6', '9', '12', '24'].indexOf(savedMonths) !== -1) {
+              monthsSel.value = savedMonths;
+            }
+          }
+          updateAlarmDurationUI();
 
-        bindEvents();
-        renderAll();
+          var savedAlarm = safeGetStorage(STORAGE_ALARM_KEY);
+          var alarmSel = document.getElementById('alarmTimeSelect');
+          if (savedAlarm !== null && alarmSel) {
+            alarmSel.value = savedAlarm;
+          }
+
+          bindEvents();
+          renderAll();
+
+          // Run KakaoTalk in-app browser check after initial render
+          handleKakaoEscapeIfNeeded();
+        } catch (e) {}
       }
 
       if (document.readyState === 'loading') {
