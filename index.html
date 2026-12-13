@@ -489,6 +489,43 @@
       margin-top: 2px;
     }
 
+    /* Calendar Month Navigation */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cal-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background-color: var(--bg-subtle-soft);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cal-nav-btn.today-btn {
+      width: auto;
+      padding: 0 9px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cal-month-label {
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 72px;
+      text-align: center;
+      color: var(--text-main);
+    }
+
     /* 6-Week Compact Calendar */
     .cal-weekdays {
       display: grid;
@@ -569,8 +606,8 @@
       outline-color: #60a5fa;
     }
 
-    .cal-cell.is-past {
-      opacity: 0.45;
+    .cal-cell.is-other-month {
+      opacity: 0.42;
     }
 
     .cal-top {
@@ -695,7 +732,7 @@
 
     .alarm-select {
       flex: 1;
-      max-width: 170px;
+      max-width: 185px;
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border-card);
@@ -1018,12 +1055,18 @@
       </div>
     </section>
 
-    <!-- 6-Week Look-ahead Calendar -->
+    <!-- 6-Week Compact Calendar with Month Navigation -->
     <section class="card">
       <div class="card-header">
         <div>
           <h2 class="card-title">5부제 달력</h2>
           <p class="card-desc">매월 첫째 월요일 요일 변경</p>
+        </div>
+        <div class="cal-nav" aria-label="달력 월 이동">
+          <button type="button" id="calPrevBtn" class="cal-nav-btn" aria-label="이전 달">‹</button>
+          <span id="calMonthLabel" class="cal-month-label">2026년 12월</span>
+          <button type="button" id="calNextBtn" class="cal-nav-btn" aria-label="다음 달">›</button>
+          <button type="button" id="calTodayBtn" class="cal-nav-btn today-btn" aria-label="이번 달로 이동">오늘</button>
         </div>
       </div>
 
@@ -1053,10 +1096,12 @@
           <label for="alarmMonthsSelect" class="alarm-label">등록 기간</label>
           <select id="alarmMonthsSelect" class="alarm-select">
             <option value="1">1개월</option>
+            <option value="2">2개월</option>
             <option value="3">3개월</option>
             <option value="6" selected>6개월</option>
             <option value="9">9개월</option>
             <option value="12">12개월</option>
+            <option value="18">18개월</option>
             <option value="24">24개월</option>
           </select>
         </div>
@@ -1064,11 +1109,14 @@
         <div class="alarm-select-wrap">
           <label for="alarmTimeSelect" class="alarm-label">알림 울림 시간</label>
           <select id="alarmTimeSelect" class="alarm-select">
-            <option value="-120">전날 22:00</option>
-            <option value="-60">전날 23:00</option>
-            <option value="420" selected>당일 07:00</option>
-            <option value="450">당일 07:30</option>
-            <option value="480">당일 08:00</option>
+            <option value="-240">전날 오후 08시</option>
+            <option value="-180">전날 오후 09시</option>
+            <option value="-120">전날 오후 10시</option>
+            <option value="-60">전날 오후 11시</option>
+            <option value="300">당일 오전 05시</option>
+            <option value="360">당일 오전 06시</option>
+            <option value="420" selected>당일 오전 07시</option>
+            <option value="480">당일 오전 08시</option>
           </select>
         </div>
 
@@ -1282,8 +1330,11 @@
         '2028-12-25': '성탄절'
       };
 
+      var nowInit = new Date();
       var appState = {
         selectedGroup: null,
+        calYear: nowInit.getFullYear(),
+        calMonth: nowInit.getMonth(),
         deferredPrompt: null,
         toastTimer: null
       };
@@ -1431,7 +1482,7 @@
             var manifestObj = {
               name: '트랜시스 5부제',
               short_name: '트랜시스 5부제',
-              description: '끝번호 한 번만 선택하면 5부제 조회부터 달력·알림까지 한 번에',
+              description: '5부제 조회부터 5부제 달력, 5부제 알림까지! 접속해서 확인해보세요!',
               start_url: './',
               display: 'standalone',
               background_color: '#f4f6f9',
@@ -1618,7 +1669,7 @@
       function getSelectedMonths() {
         var sel = document.getElementById('alarmMonthsSelect');
         var val = sel ? parseInt(sel.value, 10) : 6;
-        if (isNaN(val) || [1, 3, 6, 9, 12, 24].indexOf(val) === -1) {
+        if (isNaN(val) || val < 1 || val > 24) {
           return 6;
         }
         return val;
@@ -1638,10 +1689,13 @@
 
       function getAlarmTriggerFromMinutes(minVal) {
         var map = {
+          '-240': '-PT4H',
+          '-180': '-PT3H',
           '-120': '-PT2H',
           '-60': '-PT1H',
+          '300': 'PT5H',
+          '360': 'PT6H',
           '420': 'PT7H',
-          '450': 'PT7H30M',
           '480': 'PT8H'
         };
         return map[String(minVal)] || 'PT7H';
@@ -1747,37 +1801,41 @@
         if (st.isWeekend) {
           cardEl.classList.add('state-wknd');
           emojiEl.textContent = '🔵';
-          stateEl.textContent = '휴무';
-          detailEl.textContent = '5부제 미적용';
+          stateEl.textContent = '5부제 미적용';
+          detailEl.textContent = st.weekdayName + '요일';
         } else if (st.holidayName) {
           cardEl.classList.add('state-wknd');
           emojiEl.textContent = '🔵';
-          stateEl.textContent = '공휴일';
-          detailEl.textContent = '5부제 미적용';
+          stateEl.textContent = '5부제 미적용';
+          detailEl.textContent = st.holidayName;
         } else if (st.isMyRestricted) {
           cardEl.classList.add('state-no');
           emojiEl.textContent = '🔴';
-          stateEl.textContent = '주차불가';
+          stateEl.textContent = '운행 제한';
           detailEl.textContent = '제한번호 [' + GROUPS[appState.selectedGroup].compact + ']';
         } else {
           cardEl.classList.add('state-ok');
           emojiEl.textContent = '🟢';
-          stateEl.textContent = '주차가능';
+          stateEl.textContent = '운행 가능';
           detailEl.textContent = '제한번호 [' + GROUPS[st.restrictedGroupId].compact + ']';
         }
       }
 
       function renderSixWeekCalendar(todayObj) {
         var calEl = document.getElementById('calendarGrid');
+        var labelEl = document.getElementById('calMonthLabel');
         if (!calEl) return;
 
+        var viewYear = appState.calYear;
+        var viewMonth = appState.calMonth;
+        if (labelEl) {
+          labelEl.textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
+        }
+
         var cleanToday = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
-        var dow = cleanToday.getDay();
-        var startSunday = new Date(
-          cleanToday.getFullYear(),
-          cleanToday.getMonth(),
-          cleanToday.getDate() - dow
-        );
+        var firstOfMonth = new Date(viewYear, viewMonth, 1);
+        var dow = firstOfMonth.getDay();
+        var startSunday = new Date(viewYear, viewMonth, 1 - dow);
 
         var html = '';
         for (var w = 0; w < 6; w++) {
@@ -1790,7 +1848,7 @@
             );
             var st = evaluateDay(cellDate, appState.selectedGroup);
             var isToday = isSameDate(cellDate, cleanToday);
-            var isPast = cellDate < cleanToday && !isToday;
+            var isOtherMonth = (cellDate.getMonth() !== viewMonth);
             var isSun = (cellDate.getDay() === 0);
             var isSat = (cellDate.getDay() === 6);
 
@@ -1801,9 +1859,9 @@
               classes.push('is-restricted');
             }
             if (isToday) classes.push('is-today');
-            if (isPast) classes.push('is-past');
+            if (isOtherMonth) classes.push('is-other-month');
 
-            var dateStr = (cellDate.getMonth() + 1) + '/' + cellDate.getDate();
+            var dateStr = String(cellDate.getDate());
             var dateClass = 'cal-date';
             if (st.holidayName || isSun) {
               dateClass += ' sun-text';
@@ -1934,6 +1992,40 @@
           });
         }
 
+        var prevBtn = document.getElementById('calPrevBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            appState.calMonth -= 1;
+            if (appState.calMonth < 0) {
+              appState.calMonth = 11;
+              appState.calYear -= 1;
+            }
+            renderSixWeekCalendar(new Date());
+          });
+        }
+
+        var nextBtn = document.getElementById('calNextBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            appState.calMonth += 1;
+            if (appState.calMonth > 11) {
+              appState.calMonth = 0;
+              appState.calYear += 1;
+            }
+            renderSixWeekCalendar(new Date());
+          });
+        }
+
+        var todayBtn = document.getElementById('calTodayBtn');
+        if (todayBtn) {
+          todayBtn.addEventListener('click', function () {
+            var now = new Date();
+            appState.calYear = now.getFullYear();
+            appState.calMonth = now.getMonth();
+            renderSixWeekCalendar(now);
+          });
+        }
+
         var monthsSel = document.getElementById('alarmMonthsSelect');
         if (monthsSel) {
           monthsSel.addEventListener('change', function () {
@@ -2004,8 +2096,9 @@
           var savedMonths = safeGetStorage(STORAGE_MONTHS_KEY);
           var monthsSel = document.getElementById('alarmMonthsSelect');
           if (savedMonths !== null && monthsSel) {
-            if (['1', '3', '6', '9', '12', '24'].indexOf(savedMonths) !== -1) {
-              monthsSel.value = savedMonths;
+            var parsedMonths = parseInt(savedMonths, 10);
+            if (!isNaN(parsedMonths) && parsedMonths >= 1 && parsedMonths <= 24) {
+              monthsSel.value = String(parsedMonths);
             }
           }
           updateAlarmDurationUI();
@@ -2013,7 +2106,10 @@
           var savedAlarm = safeGetStorage(STORAGE_ALARM_KEY);
           var alarmSel = document.getElementById('alarmTimeSelect');
           if (savedAlarm !== null && alarmSel) {
-            alarmSel.value = savedAlarm;
+            var validAlarms = ['-240', '-180', '-120', '-60', '300', '360', '420', '480'];
+            if (validAlarms.indexOf(String(savedAlarm)) !== -1) {
+              alarmSel.value = String(savedAlarm);
+            }
           }
 
           bindEvents();
