@@ -15,7 +15,6 @@
 
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2942'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3ET5%3C/text%3E%3C/svg%3E" />
   <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
-  <!-- Version 2 PWA manifest reference -->
   <link rel="manifest" href="manifest.json" />
 
   <style>
@@ -1466,7 +1465,7 @@
           if (appState.toastTimer) clearTimeout(appState.toastTimer);
           appState.toastTimer = setTimeout(function () {
             el.classList.remove('show');
-          }, 2800);
+          }, 3200);
         } catch (e) {}
       }
 
@@ -1487,6 +1486,21 @@
       }
 
       /* ---------- Device Detection & Install Modal ---------- */
+      function getUserAgentLower() {
+        try { return (navigator.userAgent || '').toLowerCase(); } catch (e) { return ''; }
+      }
+
+      function isKakaoInApp() {
+        return getUserAgentLower().indexOf('kakaotalk') !== -1;
+      }
+
+      function getDeviceType() {
+        var ua = getUserAgentLower();
+        if (/iphone|ipad|ipod/.test(ua)) return 'ios';
+        if (/android/.test(ua)) return 'android';
+        return 'desktop';
+      }
+
       function isStandaloneMode() {
         try {
           return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -1714,7 +1728,7 @@
         }
       }
 
-      /* ---------- Version 2: Web Push Helpers & 5s Test Notification ---------- */
+      /* ---------- Version 2: Web Push Helpers & Test Notification ---------- */
       function urlBase64ToUint8Array(base64String) {
         var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
         var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -1787,116 +1801,97 @@
         }
       }
 
-      function triggerLocalTestNotification() {
-        var groupText = (appState.selectedGroup !== null && GROUPS[appState.selectedGroup])
-          ? '끝자리 [' + GROUPS[appState.selectedGroup].compact + ']'
-          : '전체 5부제';
-        var title = '[테스트] 트랜시스 5부제 알림';
-        var options = {
-          body: groupText + ' 테스트 알림입니다. 실제 알림도 이 형태로 표시됩니다.',
-          vibrate: [200, 100, 200],
-          tag: 'transys5-test-notification'
-        };
-
-        var swPromise = Promise.resolve(null);
+      async function triggerTestNotification() {
         try {
-          if ('serviceWorker' in navigator) {
-            swPromise = (appState.swRegistration
-              ? Promise.resolve(appState.swRegistration)
-              : navigator.serviceWorker.ready
-            ).catch(function () {
-              return null;
-            });
+          if (!('Notification' in window)) {
+            throw new Error('Notification API가 지원되지 않습니다.');
           }
-        } catch (e) {
-          swPromise = Promise.resolve(null);
-        }
 
-        swPromise.then(function (reg) {
-          if (reg && typeof reg.showNotification === 'function') {
-            return reg.showNotification(title, options);
+          var permission = Notification.permission;
+          if (permission === 'default') {
+            permission = await Notification.requestPermission();
           }
-          if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification(title, { body: options.body });
-            return Promise.resolve();
+          if (permission !== 'granted') {
+            var permErr = new Error('권한 상태: ' + permission);
+            permErr.name = 'NotAllowedError';
+            throw permErr;
           }
-          throw new Error('notification_unavailable');
-        }).then(function () {
-          showToast('테스트 알림을 울렸습니다!');
-        }).catch(function () {
-          try {
-            if ('Notification' in window && Notification.permission === 'granted') {
-              new Notification(title, { body: options.body });
-              showToast('테스트 알림을 울렸습니다!');
-              return;
+
+          var groupText = (appState.selectedGroup !== null && GROUPS[appState.selectedGroup])
+            ? '끝자리 [' + GROUPS[appState.selectedGroup].compact + ']'
+            : '전체 5부제';
+          var title = '트랜시스 5부제 테스트 알림';
+          var options = {
+            body: groupText + ' 5초 테스트 알림이 정상 표시되었습니다.',
+            icon: '/icon-192.png',
+            badge: '/icon-192.png',
+            vibrate: [200, 100, 200],
+            tag: 'transys5-test-' + Date.now(),
+            renotify: true
+          };
+
+          var shownViaSW = false;
+          if ('serviceWorker' in navigator) {
+            var reg = await Promise.race([
+              navigator.serviceWorker.getRegistration('/'),
+              new Promise(function (_, reject) {
+                setTimeout(function () {
+                  var timeoutErr = new Error('SW 등록 조회 시간 초과');
+                  timeoutErr.name = 'TimeoutError';
+                  reject(timeoutErr);
+                }, 2500);
+              })
+            ]);
+
+            if (reg && reg.active && typeof reg.showNotification === 'function') {
+              await reg.showNotification(title, options);
+              shownViaSW = true;
             }
-          } catch (err) {}
-          showToast('이 환경에서는 시스템 알림을 표시할 수 없습니다.');
-        });
+          }
+
+          if (!shownViaSW) {
+            new Notification(title, options);
+          }
+
+          showToast('실제 알림 표시 완료!');
+        } catch (err) {
+          var errName = (err && err.name) ? err.name : 'Error';
+          var errMsg = (err && err.message) ? err.message : String(err);
+          showToast('알림 실패 — ' + errName + ': ' + errMsg);
+        }
       }
 
       function handleFiveSecTestClick() {
         if (appState.testRunning) return;
 
-        if (!('Notification' in window)) {
-          showToast('현재 브라우저에서는 알림을 지원하지 않습니다.');
-          return;
-        }
+        appState.testRunning = true;
+        var secondsLeft = 5;
+        setTestButtonCountdown(secondsLeft);
+        showToast('5초 후 알림이 울립니다. 화면을 켜두거나 확인해 보세요.');
 
-        var proceedCountdown = function () {
-          appState.testRunning = true;
-          var secondsLeft = 5;
-          setTestButtonCountdown(secondsLeft);
-          showToast('5초 후 알림이 울립니다. 화면을 끄거나 확인해 보세요.');
+        if (appState.testCountdownTimer) clearInterval(appState.testCountdownTimer);
+        if (appState.testTimeoutTimer) clearTimeout(appState.testTimeoutTimer);
 
-          if (appState.testCountdownTimer) clearInterval(appState.testCountdownTimer);
-          if (appState.testTimeoutTimer) clearTimeout(appState.testTimeoutTimer);
+        appState.testCountdownTimer = setInterval(function () {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            setTestButtonCountdown(secondsLeft);
+          } else {
+            clearInterval(appState.testCountdownTimer);
+            appState.testCountdownTimer = null;
+          }
+        }, 1000);
 
-          appState.testCountdownTimer = setInterval(function () {
-            secondsLeft -= 1;
-            if (secondsLeft > 0) {
-              setTestButtonCountdown(secondsLeft);
-            } else {
-              clearInterval(appState.testCountdownTimer);
-              appState.testCountdownTimer = null;
-            }
-          }, 1000);
-
-          appState.testTimeoutTimer = setTimeout(function () {
-            if (appState.testCountdownTimer) {
-              clearInterval(appState.testCountdownTimer);
-              appState.testCountdownTimer = null;
-            }
-            appState.testTimeoutTimer = null;
-            appState.testRunning = false;
-            setTestButtonCountdown(0);
-            triggerLocalTestNotification();
-          }, 5000);
-        };
-
-        if (Notification.permission === 'granted') {
-          proceedCountdown();
-          return;
-        }
-
-        if (Notification.permission === 'denied') {
-          showToast('브라우저 알림이 차단되어 있습니다. 사이트 설정에서 허용해 주세요.');
-          return;
-        }
-
-        try {
-          Notification.requestPermission().then(function (permission) {
-            if (permission === 'granted') {
-              proceedCountdown();
-            } else {
-              showToast('알림 권한이 허용되지 않아 테스트를 취소했습니다.');
-            }
-          }).catch(function () {
-            showToast('알림 권한 요청 중 오류가 발생했습니다.');
-          });
-        } catch (e) {
-          showToast('알림 권한을 요청할 수 없습니다.');
-        }
+        appState.testTimeoutTimer = setTimeout(function () {
+          if (appState.testCountdownTimer) {
+            clearInterval(appState.testCountdownTimer);
+            appState.testCountdownTimer = null;
+          }
+          appState.testTimeoutTimer = null;
+          appState.testRunning = false;
+          setTestButtonCountdown(0);
+          triggerTestNotification();
+        }, 5000);
       }
 
       function handlePushToggleClick() {
