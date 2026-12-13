@@ -123,6 +123,7 @@
 
     button:disabled {
       cursor: default;
+      opacity: 0.72;
     }
 
     /* Header */
@@ -686,6 +687,28 @@
       box-shadow: none;
     }
 
+    .push-test-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background-color: var(--bg-subtle-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .push-test-btn:hover:not(:disabled) {
+      background-color: var(--brand-tint);
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
     .ios-notice-box {
       display: none;
       padding: 10px 12px;
@@ -1076,6 +1099,10 @@
           <span id="pushToggleBtnText">웹 푸시 알림 켜기</span>
         </button>
 
+        <button type="button" id="pushTestBtn" class="push-test-btn">
+          <span id="pushTestBtnText">⏱️ 5초 후 테스트 알림 울리기</span>
+        </button>
+
         <p id="pushWorkerHint" class="alarm-desc-below">선택한 끝자리와 시간 기준으로 5부제 대상일만 알림을 보냅니다.</p>
       </div>
     </section>
@@ -1125,8 +1152,8 @@
       'use strict';
 
       /* ---------- Version 2 Web Push Config (Cloudflare Worker) ---------- */
-      const PUSH_API_BASE = 'https://transys5-push.skm0718.workers.dev'; // Cloudflare Worker URL (예: https://transys5-push.xxx.workers.dev)
-      const VAPID_PUBLIC_KEY = 'BEALMpDJdNVUdMtNPWRYLV7TyGaT9NxyWLldfR6gw1Jx3YCbj4MofUqQ-mpS1EubPUrTdH8KqWcFDbXlWfVD33M'; // VAPID Public Key (Base64 URL-safe)
+      const PUSH_API_BASE = 'https://transys5-push.skm0718.workers.dev';
+      const VAPID_PUBLIC_KEY = 'BEALMpDJdNVUdMtNPWRYLV7TyGaT9NxyWLldfR6gw1Jx3YCbj4MofUqQ-mpS1EubPUrTdH8KqWcFDbXlWfVD33M';
 
       var STORAGE_GROUP_KEY = 'transys5_group';
       var STORAGE_THEME_KEY = 'transys5_theme';
@@ -1303,7 +1330,10 @@
         pushEnabled: false,
         pushTime: '360',
         pushGroup: null,
-        swRegistration: null
+        swRegistration: null,
+        testCountdownTimer: null,
+        testTimeoutTimer: null,
+        testRunning: false
       };
 
       /* ---------- Safe Storage ---------- */
@@ -1420,7 +1450,7 @@
                 appState.swRegistration = reg;
               })
               .catch(function () {
-                // Graceful no-op when /sw.js is not present in single-file preview
+                // Graceful no-op when /sw.js is not present in preview environment
               });
           }
         } catch (e) {}
@@ -1684,7 +1714,7 @@
         }
       }
 
-      /* ---------- Version 2: Web Push Helpers ---------- */
+      /* ---------- Version 2: Web Push Helpers & 5s Test Notification ---------- */
       function urlBase64ToUint8Array(base64String) {
         var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
         var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -1739,11 +1769,133 @@
         }
 
         if (hint) {
-          if (!isPushConfigured()) {
-            hint.innerHTML = '선택한 끝자리와 시간 기준으로 5부제 대상일만 알림을 보냅니다.<br>(현재 미리보기 모드: Worker 키 연결 전 UI 테스트로 동작합니다)';
-          } else {
-            hint.textContent = '선택한 끝자리와 시간 기준으로 5부제 대상일만 알림을 보냅니다.';
+          hint.textContent = '선택한 끝자리와 시간 기준으로 5부제 대상일만 알림을 보냅니다.';
+        }
+      }
+
+      function setTestButtonCountdown(secLeft) {
+        var testBtn = document.getElementById('pushTestBtn');
+        var testText = document.getElementById('pushTestBtnText');
+        if (!testBtn || !testText) return;
+
+        if (secLeft > 0) {
+          testBtn.disabled = true;
+          testText.textContent = '⏳ ' + secLeft + '초 후 테스트 알림 울림...';
+        } else {
+          testBtn.disabled = false;
+          testText.textContent = '⏱️ 5초 후 테스트 알림 울리기';
+        }
+      }
+
+      function triggerLocalTestNotification() {
+        var groupText = (appState.selectedGroup !== null && GROUPS[appState.selectedGroup])
+          ? '끝자리 [' + GROUPS[appState.selectedGroup].compact + ']'
+          : '전체 5부제';
+        var title = '[테스트] 트랜시스 5부제 알림';
+        var options = {
+          body: groupText + ' 테스트 알림입니다. 실제 알림도 이 형태로 표시됩니다.',
+          vibrate: [200, 100, 200],
+          tag: 'transys5-test-notification'
+        };
+
+        var swPromise = Promise.resolve(null);
+        try {
+          if ('serviceWorker' in navigator) {
+            swPromise = (appState.swRegistration
+              ? Promise.resolve(appState.swRegistration)
+              : navigator.serviceWorker.ready
+            ).catch(function () {
+              return null;
+            });
           }
+        } catch (e) {
+          swPromise = Promise.resolve(null);
+        }
+
+        swPromise.then(function (reg) {
+          if (reg && typeof reg.showNotification === 'function') {
+            return reg.showNotification(title, options);
+          }
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body: options.body });
+            return Promise.resolve();
+          }
+          throw new Error('notification_unavailable');
+        }).then(function () {
+          showToast('테스트 알림을 울렸습니다!');
+        }).catch(function () {
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification(title, { body: options.body });
+              showToast('테스트 알림을 울렸습니다!');
+              return;
+            }
+          } catch (err) {}
+          showToast('이 환경에서는 시스템 알림을 표시할 수 없습니다.');
+        });
+      }
+
+      function handleFiveSecTestClick() {
+        if (appState.testRunning) return;
+
+        if (!('Notification' in window)) {
+          showToast('현재 브라우저에서는 알림을 지원하지 않습니다.');
+          return;
+        }
+
+        var proceedCountdown = function () {
+          appState.testRunning = true;
+          var secondsLeft = 5;
+          setTestButtonCountdown(secondsLeft);
+          showToast('5초 후 알림이 울립니다. 화면을 끄거나 확인해 보세요.');
+
+          if (appState.testCountdownTimer) clearInterval(appState.testCountdownTimer);
+          if (appState.testTimeoutTimer) clearTimeout(appState.testTimeoutTimer);
+
+          appState.testCountdownTimer = setInterval(function () {
+            secondsLeft -= 1;
+            if (secondsLeft > 0) {
+              setTestButtonCountdown(secondsLeft);
+            } else {
+              clearInterval(appState.testCountdownTimer);
+              appState.testCountdownTimer = null;
+            }
+          }, 1000);
+
+          appState.testTimeoutTimer = setTimeout(function () {
+            if (appState.testCountdownTimer) {
+              clearInterval(appState.testCountdownTimer);
+              appState.testCountdownTimer = null;
+            }
+            appState.testTimeoutTimer = null;
+            appState.testRunning = false;
+            setTestButtonCountdown(0);
+            triggerLocalTestNotification();
+          }, 5000);
+        };
+
+        if (Notification.permission === 'granted') {
+          proceedCountdown();
+          return;
+        }
+
+        if (Notification.permission === 'denied') {
+          showToast('브라우저 알림이 차단되어 있습니다. 사이트 설정에서 허용해 주세요.');
+          return;
+        }
+
+        try {
+          Notification.requestPermission().then(function (permission) {
+            if (permission === 'granted') {
+              proceedCountdown();
+            } else {
+              showToast('알림 권한이 허용되지 않아 테스트를 취소했습니다.');
+            }
+          }).catch(function () {
+            showToast('알림 권한 요청 중 오류가 발생했습니다.');
+          });
+        } catch (e) {
+          showToast('알림 권한을 요청할 수 없습니다.');
         }
       }
 
@@ -1759,7 +1911,7 @@
             safeSetStorage(STORAGE_PUSH_ENABLED_KEY, '0');
             safeRemoveStorage(STORAGE_PUSH_GROUP_KEY);
             updatePushUI();
-            showToast('미리보기 모드: 웹 푸시 알림이 꺼졌습니다.');
+            showToast('웹 푸시 알림이 해제되었습니다.');
             return;
           }
 
@@ -1791,19 +1943,6 @@
         // Turn ON — require vehicle digit selection first
         if (appState.selectedGroup === null) {
           showToast('먼저 위에서 내 차번호 끝자리를 선택해 주세요.');
-          return;
-        }
-
-        // Preview mode when Worker URL / VAPID key are not yet configured
-        if (!isPushConfigured()) {
-          appState.pushEnabled = true;
-          appState.pushGroup = appState.selectedGroup;
-          appState.pushTime = selectedTime;
-          safeSetStorage(STORAGE_PUSH_ENABLED_KEY, '1');
-          safeSetStorage(STORAGE_PUSH_GROUP_KEY, appState.selectedGroup);
-          safeSetStorage(STORAGE_PUSH_TIME_KEY, selectedTime);
-          updatePushUI();
-          showToast('미리보기 모드: 실제 발송은 Worker 설정 후 동작합니다.');
           return;
         }
 
@@ -2094,6 +2233,9 @@
 
         var pushToggleBtn = document.getElementById('pushToggleBtn');
         if (pushToggleBtn) pushToggleBtn.addEventListener('click', handlePushToggleClick);
+
+        var pushTestBtn = document.getElementById('pushTestBtn');
+        if (pushTestBtn) pushTestBtn.addEventListener('click', handleFiveSecTestClick);
 
         var downloadBtn = document.getElementById('downloadIcsBtn');
         if (downloadBtn) downloadBtn.addEventListener('click', downloadCalendarICS);
