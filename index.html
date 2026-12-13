@@ -1821,13 +1821,9 @@
             ? '끝자리 [' + GROUPS[appState.selectedGroup].compact + ']'
             : '전체 5부제';
           var title = '트랜시스 5부제 테스트 알림';
+          // Bare-minimum options with body only (no icon, badge, vibrate, tag, or renotify)
           var options = {
-            body: groupText + ' 5초 테스트 알림이 정상 표시되었습니다.',
-            icon: '/icon-192.png',
-            badge: '/icon-192.png',
-            vibrate: [200, 100, 200],
-            tag: 'transys5-test-' + Date.now(),
-            renotify: true
+            body: groupText + ' 5초 테스트 알림입니다.'
           };
 
           var pathUsed = 'fallback(new Notification)';
