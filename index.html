@@ -1830,22 +1830,41 @@
             renotify: true
           };
 
+          var pathUsed = 'fallback(new Notification)';
+          var swDiag = 'SW미지원';
           var shownViaSW = false;
-          if ('serviceWorker' in navigator) {
-            var reg = await Promise.race([
-              navigator.serviceWorker.getRegistration('/'),
-              new Promise(function (_, reject) {
-                setTimeout(function () {
-                  var timeoutErr = new Error('SW 등록 조회 시간 초과');
-                  timeoutErr.name = 'TimeoutError';
-                  reject(timeoutErr);
-                }, 2500);
-              })
-            ]);
 
-            if (reg && reg.active && typeof reg.showNotification === 'function') {
-              await reg.showNotification(title, options);
-              shownViaSW = true;
+          if ('serviceWorker' in navigator) {
+            try {
+              var reg = await Promise.race([
+                navigator.serviceWorker.getRegistration('/'),
+                new Promise(function (_, reject) {
+                  setTimeout(function () {
+                    var timeoutErr = new Error('SW 등록 조회 시간 초과');
+                    timeoutErr.name = 'TimeoutError';
+                    reject(timeoutErr);
+                  }, 2500);
+                })
+              ]);
+
+              if (!reg) {
+                swDiag = 'reg없음';
+              } else {
+                var activeState = reg.active ? reg.active.state : 'none';
+                var waitingState = reg.waiting ? reg.waiting.state : 'none';
+                var installingState = reg.installing ? reg.installing.state : 'none';
+                swDiag = 'active=' + activeState + ',wait=' + waitingState + ',inst=' + installingState;
+
+                if (reg.active && typeof reg.showNotification === 'function') {
+                  await reg.showNotification(title, options);
+                  shownViaSW = true;
+                  pathUsed = 'SW(reg.showNotification)';
+                }
+              }
+            } catch (swErr) {
+              var swErrName = (swErr && swErr.name) ? swErr.name : 'SWError';
+              var swErrMsg = (swErr && swErr.message) ? swErr.message : String(swErr);
+              swDiag = 'SW오류(' + swErrName + ':' + swErrMsg + ')';
             }
           }
 
@@ -1853,7 +1872,7 @@
             new Notification(title, options);
           }
 
-          showToast('실제 알림 표시 완료!');
+          showToast('표시완료 [' + pathUsed + ' | ' + swDiag + ']');
         } catch (err) {
           var errName = (err && err.name) ? err.name : 'Error';
           var errMsg = (err && err.message) ? err.message : String(err);
