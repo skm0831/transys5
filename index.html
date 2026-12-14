@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#1e3a8a" />
   <title>트랜시스 5부제</title>
   <style>
+    /* ===========================
+       1. Design Tokens (Light/Dark)
+       =========================== */
     :root {
       --primary: #1e3a8a;
       --primary-hover: #172554;
@@ -70,6 +73,9 @@
       --toast-text: #0f172a;
     }
 
+    /* ===========================
+       2. Base Reset & Typography
+       =========================== */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -83,13 +89,15 @@
       overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Header */
+    /* ===========================
+       3. Sticky Header
+       =========================== */
     .header {
       position: sticky;
       top: 0;
@@ -164,7 +172,9 @@
       transform: scale(0.94);
     }
 
-    /* Main Container */
+    /* ===========================
+       4. Main Layout & Cards
+       =========================== */
     .main {
       width: 100%;
       max-width: 480px;
@@ -175,7 +185,6 @@
       gap: 14px;
     }
 
-    /* Card Base */
     .card {
       width: 100%;
       background-color: var(--card);
@@ -185,6 +194,22 @@
       box-shadow: var(--shadow-card);
     }
 
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===========================
+       5. Vehicle End-Digit Selector
+       =========================== */
     .selector-card {
       padding: 12px;
     }
@@ -211,7 +236,6 @@
       white-space: nowrap;
     }
 
-    /* 5-Group Segmented Buttons */
     .seg-wrap {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -246,7 +270,9 @@
       box-shadow: var(--shadow-btn);
     }
 
-    /* Dual Status Cards */
+    /* ===========================
+       6. Dual Status Cards (오늘/내일)
+       =========================== */
     .status-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -335,30 +361,42 @@
       word-break: keep-all;
     }
 
-    /* Calendar Card */
+    /* ===========================
+       7. Compact 6-Week Calendar
+       =========================== */
     .cal-header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      margin-bottom: 10px;
     }
 
-    .cal-title-wrap {
+    .cal-header-row-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-header-row-2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .cal-subtitles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
       min-width: 0;
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .card-subtitle {
+    .cal-subtitles .card-subtitle {
+      margin-top: 0;
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      line-height: 1.35;
     }
 
     .cal-controls {
@@ -393,9 +431,10 @@
     }
 
     .cal-today-btn {
-      margin-left: 4px;
-      height: 28px;
-      padding: 0 9px;
+      align-self: flex-end;
+      margin-top: 6px;
+      height: 26px;
+      padding: 0 10px;
       border-radius: var(--radius-sm);
       border: none;
       background-color: #1e3a8a;
@@ -404,6 +443,7 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background-color 0.15s ease;
     }
 
@@ -413,10 +453,10 @@
 
     .cal-weekdays {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      grid-template-columns: 0.55fr 1fr 1fr 1fr 1fr 1fr 0.55fr;
+      gap: 3px;
       text-align: center;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
       margin-bottom: 6px;
       color: var(--text-muted);
@@ -438,20 +478,21 @@
 
     .cal-week {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: 0.55fr 1fr 1fr 1fr 1fr 1fr 0.55fr;
       gap: 3px;
     }
 
     .cal-cell {
-      min-height: 36px;
+      min-height: 44px;
       border-radius: var(--radius-sm);
-      padding: 3px 4px;
+      padding: 4px 2px;
       border: 1px solid var(--border);
       background-color: var(--card);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
       min-width: 0;
     }
 
@@ -479,16 +520,16 @@
     .cal-cell-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 2px;
+      justify-content: center;
+      width: 100%;
       min-width: 0;
     }
 
     .cal-num {
-      font-size: 10.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .cal-num.sun,
@@ -500,45 +541,41 @@
       color: var(--sat-text);
     }
 
-    .today-badge {
-      font-size: 8px;
-      font-weight: 800;
-      line-height: 1;
-      padding: 2px 3px;
-      border-radius: 4px;
-      background-color: #1e3a8a;
-      color: #ffffff;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .cal-pill {
-      font-size: 8.5px;
+      font-size: 14px;
       font-weight: 700;
       text-align: center;
       color: var(--text-faint);
       border-radius: 4px;
-      padding: 1px 2px;
+      padding: 1px 3px;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .cal-pill.holiday-pill {
       color: var(--danger);
       background-color: var(--danger-soft);
-      font-size: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.15;
     }
 
     .cal-pill.buje-pill {
-      background-color: #e11d48;
+      background-color: #ef4444;
       color: #ffffff;
       font-weight: 800;
-      font-size: 8px;
+      font-size: 13px;
+      border-radius: 999px;
+      padding: 2px 4px;
+      line-height: 1.15;
     }
 
-    /* Form Rows */
+    /* ===========================
+       8. Calendar Notification Form
+       =========================== */
     .form-stack {
       display: flex;
       flex-direction: column;
@@ -597,18 +634,6 @@
       transform: scale(0.98);
     }
 
-    .btn-disabled {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background-color: var(--card-muted);
-      color: var(--text-faint);
-      font-size: 14px;
-      font-weight: 800;
-      cursor: not-allowed;
-    }
-
     .helper-text {
       font-size: 11.5px;
       color: var(--text-muted);
@@ -616,39 +641,9 @@
       line-height: 1.5;
     }
 
-    /* Web Push Preparing Section */
-    .title-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge-prep {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background-color: var(--card-muted);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .desc-text {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    .status-row-text {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    /* Footer */
+    /* ===========================
+       9. Footer & Toast
+       =========================== */
     .footer {
       text-align: center;
       font-size: 11px;
@@ -656,7 +651,6 @@
       padding: 4px 16px 28px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -679,19 +673,6 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 380px) {
-      .cal-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .cal-controls {
-        width: 100%;
-      }
-      .cal-today-btn {
-        margin-left: auto;
-      }
     }
   </style>
 </head>
@@ -731,7 +712,7 @@
         <div class="status-top">
           <span id="statusEmojiToday" class="status-emoji">⚪</span>
           <div class="status-meta">
-            <div id="statusDayToday" class="status-day">오늘(월)</div>
+            <div id="statusDayToday" class="status-day">오늘</div>
             <div id="statusStateToday" class="status-state">선택대기</div>
           </div>
         </div>
@@ -742,7 +723,7 @@
         <div class="status-top">
           <span id="statusEmojiTomorrow" class="status-emoji">⚪</span>
           <div class="status-meta">
-            <div id="statusDayTomorrow" class="status-day">내일(화)</div>
+            <div id="statusDayTomorrow" class="status-day">내일</div>
             <div id="statusStateTomorrow" class="status-state">선택대기</div>
           </div>
         </div>
@@ -750,17 +731,22 @@
       </div>
     </section>
 
-    <!-- 3. 5부제 달력 -->
+    <!-- 3. 5부제 달력 (항상 6주 표시) -->
     <section class="card">
       <div class="cal-header">
-        <div class="cal-title-wrap">
+        <div class="cal-header-row-1">
           <h2 class="card-title">5부제 달력</h2>
-          <p class="card-subtitle">주말 및 법정공휴일 제외</p>
+          <div class="cal-controls">
+            <button type="button" id="calPrevBtn" class="cal-nav-btn" aria-label="이전 달">‹</button>
+            <span id="calMonthLabel" class="cal-month-label">2026년 12월</span>
+            <button type="button" id="calNextBtn" class="cal-nav-btn" aria-label="다음 달">›</button>
+          </div>
         </div>
-        <div class="cal-controls">
-          <button type="button" id="calPrevBtn" class="cal-nav-btn" aria-label="이전 달">‹</button>
-          <span id="calMonthLabel" class="cal-month-label">2026년 12월</span>
-          <button type="button" id="calNextBtn" class="cal-nav-btn" aria-label="다음 달">›</button>
+        <div class="cal-header-row-2">
+          <div class="cal-subtitles">
+            <p class="card-subtitle">주말 및 법정공휴일 제외</p>
+            <p class="card-subtitle">회사 사정에 따라 사이클이 변동될 수 있습니다.</p>
+          </div>
           <button type="button" id="calTodayBtn" class="cal-today-btn">오늘</button>
         </div>
       </div>
@@ -776,7 +762,7 @@
       <div id="calendarGrid" class="cal-grid"></div>
     </section>
 
-    <!-- 4. 캘린더로 알림 받기 (실험실 배지 없음) -->
+    <!-- 4. 캘린더로 알림 받기 -->
     <section class="card">
       <h2 class="card-title">📅 캘린더로 알림 받기</h2>
       <div class="form-stack">
@@ -806,28 +792,8 @@
           <span id="downloadIcsBtnText">6개월 치 캘린더(.ics) 다운로드</span>
         </button>
         <p id="alarmCardDesc" class="helper-text">
-          공휴일·면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다.
+          공휴일을 제외한 향후 6개월 5부제 제한일만 등록됩니다.
         </p>
-      </div>
-    </section>
-
-    <!-- 5. 웹푸시로 알림 받기 (준비중 배지) -->
-    <section class="card">
-      <div class="title-badge-row">
-        <h2 class="card-title">🔔 웹푸시로 알림 받기</h2>
-        <span class="badge-prep">준비중</span>
-      </div>
-      <p class="desc-text">
-        서버 연동 마무리 작업 중입니다. 현재는 위 <strong>캘린더로 알림 받기</strong>를 이용해 주세요.
-      </p>
-      <div class="form-stack">
-        <div class="form-row">
-          <span class="status-row-text">이 기기 알림 상태</span>
-          <span class="badge-prep">준비중</span>
-        </div>
-        <button type="button" class="btn-disabled" disabled>
-          웹 푸시 알림 켜기 (준비중)
-        </button>
       </div>
     </section>
 
@@ -850,11 +816,11 @@
       };
 
       const GROUPS = [
-        { id: 0, compact: '1,6' },
-        { id: 1, compact: '2,7' },
-        { id: 2, compact: '3,8' },
-        { id: 3, compact: '4,9' },
-        { id: 4, compact: '5,0' }
+        { id: 0, compact: '1,6', dot: '1·6' },
+        { id: 1, compact: '2,7', dot: '2·7' },
+        { id: 2, compact: '3,8', dot: '3·8' },
+        { id: 3, compact: '4,9', dot: '4·9' },
+        { id: 4, compact: '5,0', dot: '5·0' }
       ];
 
       const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -886,23 +852,21 @@
         '2028-10-09': '한글날', '2028-12-25': '성탄절'
       };
 
-      const BASE_YEAR = 2026;
-      const BASE_MONTH = 11; // 12월
-      const BASE_DAY = 14;   // 2026-12-14 (월)
-
+      // 실제 기기 로컬 시간 기준 오늘 날짜 반환
       function getTodayLocal() {
         const now = new Date();
         return new Date(now.getFullYear(), now.getMonth(), now.getDate());
       }
 
-      const initialToday = getTodayLocal();
-
+      // localStorage에서 차량번호 그룹 로드 (기존 0~9 단일 숫자 하위 호환 포함)
       function loadSavedGroup() {
         try {
           const raw = localStorage.getItem(STORAGE_KEYS.CAR_DIGIT);
           if (raw === null || raw === '') return null;
           const num = Number(raw);
-          if (Number.isInteger(num) && num >= 0 && num <= 4) return num;
+          if (!Number.isInteger(num)) return null;
+          if (num >= 0 && num <= 4) return num;
+          if (num >= 5 && num <= 9) return (num - 1) % 5;
         } catch (e) {}
         return null;
       }
@@ -931,6 +895,7 @@
         return 'light';
       }
 
+      const initialToday = getTodayLocal();
       const state = {
         selectedGroup: loadSavedGroup(),
         calYear: initialToday.getFullYear(),
@@ -966,12 +931,14 @@
         return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
       }
 
+      // 해당 월의 첫 번째 월요일 반환
       function getFirstMonday(y, m) {
         const d = new Date(y, m, 1);
         const dow = d.getDay();
         return new Date(y, m, 1 + (dow === 0 ? 1 : dow === 1 ? 0 : 8 - dow));
       }
 
+      // 2026년 12월 첫 월요일(그룹 0: 1,6)을 기준으로 매월 +1 시프트
       function evaluateDay(dateObj, groupId) {
         const dow = dateObj.getDay();
         const isWeekend = dow === 0 || dow === 6;
@@ -1035,6 +1002,7 @@
         }
       }
 
+      // 달력은 모든 월에서 항상 6주(42일) 렌더링
       function renderCalendar() {
         const grid = document.getElementById('calendarGrid');
         const today = getTodayLocal();
@@ -1042,8 +1010,7 @@
 
         const first = new Date(state.calYear, state.calMonth, 1);
         const startOffset = first.getDay();
-        const lastDay = new Date(state.calYear, state.calMonth + 1, 0).getDate();
-        const totalWeeks = Math.ceil((startOffset + lastDay) / 7);
+        const totalWeeks = 6;
         const start = new Date(state.calYear, state.calMonth, 1 - startOffset);
 
         let html = '';
@@ -1074,8 +1041,10 @@
               } else if (st.isMyRestricted) {
                 pill = '<div class="cal-pill buje-pill">5부제</div>';
               } else {
-                pill = `<div class="cal-pill">${GROUPS[st.restrictedGroupId].compact}</div>`;
+                pill = `<div class="cal-pill">${GROUPS[st.restrictedGroupId].dot}</div>`;
               }
+            } else {
+              pill = '<div class="cal-pill" aria-hidden="true">&nbsp;</div>';
             }
 
             const todayBadge = isToday ? '<span class="today-badge">오늘</span>' : '';
@@ -1083,7 +1052,6 @@
             html += `<div class="${cellCls.join(' ')}">
               <div class="cal-cell-top">
                 <span class="${numCls.join(' ')}">${cur.getDate()}</span>
-                ${todayBadge}
               </div>
               ${pill}
             </div>`;
@@ -1095,7 +1063,7 @@
 
       function updateAlarmTexts() {
         document.getElementById('downloadIcsBtnText').textContent = `${state.alarmMonths}개월 치 캘린더(.ics) 다운로드`;
-        document.getElementById('alarmCardDesc').textContent = `공휴일·면제일을 제외한 향후 ${state.alarmMonths}개월 5부제 제한일만 등록됩니다.`;
+        document.getElementById('alarmCardDesc').textContent = `공휴일을 제외한 향후 ${state.alarmMonths}개월 5부제 제한일만 등록됩니다.`;
       }
 
       function renderAll() {
