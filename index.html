@@ -3,1042 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F2942" />
-  <meta name="description" content="5부제 조회부터 5부제 달력, 5부제 알림까지! 접속해서 확인해보세요!" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="트랜시스 5부제" />
-  <meta property="og:title" content="트랜시스 5부제" />
-  <meta property="og:description" content="5부제 조회부터 5부제 달력, 5부제 알림까지! 접속해서 확인해보세요!" />
-  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2563eb" />
   <title>트랜시스 5부제</title>
-
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2942'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3ET5%3C/text%3E%3C/svg%3E" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
-  <link rel="manifest" href="manifest.json" />
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
   <style>
-    :root {
-      --bg-page: #f4f6f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #e2e8f0;
-      --bg-subtle-soft: #f8fafc;
-      --text-main: #0f172a;
-      --text-sub: #64748b;
-      --text-muted: #94a3b8;
-      --border-card: rgba(203, 213, 225, 0.78);
-      --border-subtle: rgba(203, 213, 225, 0.65);
-      --brand-navy: #0f2942;
-      --brand-blue: #1e3a8a;
-      --brand-accent: #005bac;
-      --brand-tint: #ebf3fa;
-      --shadow-card: 0 6px 24px rgba(15, 41, 66, 0.06);
-      --shadow-seg: 0 2px 6px rgba(15, 23, 42, 0.08);
-
-      --ok-bg: #ecfdf5;
-      --ok-border: #6ee7b7;
-      --ok-text: #047857;
-
-      --no-bg: #fff1f2;
-      --no-border: #fda4af;
-      --no-text: #be123c;
-
-      --wknd-bg: #eff6ff;
-      --wknd-border: #93c5fd;
-      --wknd-text: #1d4ed8;
-
-      --lab-bg: #fef3c7;
-      --lab-border: #fcd34d;
-      --lab-text: #b45309;
-    }
-
-    html.dark {
-      --bg-page: #0b111e;
-      --bg-card: #151e31;
-      --bg-subtle: #1e293b;
-      --bg-subtle-soft: #192338;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --text-muted: #64748b;
-      --border-card: rgba(51, 65, 85, 0.85);
-      --border-subtle: rgba(51, 65, 85, 0.7);
-      --brand-navy: #1d4ed8;
-      --brand-blue: #2563eb;
-      --brand-accent: #3b82f6;
-      --brand-tint: rgba(30, 58, 138, 0.35);
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
-      --shadow-seg: 0 2px 8px rgba(0, 0, 0, 0.35);
-
-      --ok-bg: rgba(6, 78, 59, 0.32);
-      --ok-border: rgba(16, 185, 129, 0.45);
-      --ok-text: #34d399;
-
-      --no-bg: rgba(136, 19, 55, 0.34);
-      --no-border: rgba(244, 63, 94, 0.5);
-      --no-text: #fb7185;
-
-      --wknd-bg: rgba(30, 58, 138, 0.34);
-      --wknd-border: rgba(96, 165, 250, 0.5);
-      --wknd-text: #60a5fa;
-
-      --lab-bg: rgba(120, 53, 15, 0.35);
-      --lab-border: rgba(245, 158, 11, 0.45);
-      --lab-text: #fbbf24;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      margin: 0;
-      padding: 0;
-    }
-
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
     body {
-      font-family: "Pretendard", system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.4;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    button, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      touch-action: manipulation;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    button:disabled {
-      cursor: default;
-      opacity: 0.72;
-    }
-
-    /* Header */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background-color: var(--bg-page);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .header-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background-color: #0f2942;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.22);
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .theme-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    /* Layout Container */
-    .main-container {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px 16px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: var(--shadow-card);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .lab-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background-color: var(--lab-bg);
-      color: var(--lab-text);
-      border: 1px solid var(--lab-border);
-      letter-spacing: -0.01em;
-    }
-
-    .card-desc {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 3px;
-      line-height: 1.45;
-    }
-
-    /* Compact Digit Selector Section + Unselected Highlight Pulse */
-    .selector-section {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 20px;
-      border: 2px solid transparent;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .selector-section.needs-selection {
-      border-color: #2563eb;
-      background-color: rgba(37, 99, 235, 0.04);
-      animation: selectorPulse 2s ease-in-out infinite;
-    }
-
-    html.dark .selector-section.needs-selection {
-      border-color: #3b82f6;
-      background-color: rgba(59, 130, 246, 0.08);
-      animation: selectorPulseDark 2s ease-in-out infinite;
-    }
-
-    @keyframes selectorPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.28); }
-      50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.06); }
-    }
-
-    @keyframes selectorPulseDark {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.08); }
-    }
-
-    .selector-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      padding-left: 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .selector-section.needs-selection .selector-label {
-      color: #1d4ed8;
-      font-weight: 800;
-    }
-
-    html.dark .selector-section.needs-selection .selector-label {
-      color: #60a5fa;
-    }
-
-    .segment-box {
-      display: grid;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 16px;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-    }
-
-    html.dark .segment-box {
-      background-color: #16202e;
-      border-color: rgba(255, 255, 255, 0.06);
-    }
-
-    .segment-5 {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    .seg-btn {
-      padding: 10px 4px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-sub);
-      text-align: center;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid transparent;
-    }
-
-    html.dark .seg-btn {
-      color: #7c8ea6;
-    }
-
-    .seg-btn.active {
-      background-color: var(--bg-card);
-      color: var(--brand-navy);
-      font-weight: 800;
-      box-shadow: var(--shadow-seg);
-    }
-
-    html.dark .seg-btn.active {
-      background-color: #2b384b;
-      color: #e2e8f0;
-      border-color: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-    }
-
-    /* Dual Split Status Cards (오늘 / 내일 side-by-side) */
-    .dual-status-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .status-half {
-      background-color: var(--bg-card);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      box-shadow: var(--shadow-card);
-      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .status-half.state-neutral {
-      background-color: var(--bg-card);
-      border-color: var(--border-subtle);
-      border-width: 1px;
-      box-shadow: none;
-    }
-
-    .status-half.state-ok { background-color: var(--ok-bg); border-color: var(--ok-border); }
-    .status-half.state-no { background-color: var(--no-bg); border-color: var(--no-border); }
-    .status-half.state-wknd { background-color: var(--wknd-bg); border-color: var(--wknd-border); }
-
-    .status-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .status-emoji { font-size: 24px; line-height: 1; flex-shrink: 0; }
-
-    .status-text-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      line-height: 1.2;
-    }
-
-    .status-day-line { font-size: 12px; font-weight: 700; color: var(--text-sub); }
-    .status-state-line { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; margin-top: 1px; }
-
-    .state-neutral .status-state-line { color: var(--text-main); }
-    .state-ok .status-state-line { color: var(--ok-text); }
-    .state-no .status-state-line { color: var(--no-text); }
-    .state-wknd .status-state-line { color: var(--wknd-text); }
-
-    .status-detail {
-      font-size: 11px;
-      color: var(--text-sub);
-      font-weight: 600;
-      line-height: 1.3;
-      word-break: keep-all;
-    }
-
-    /* Weekly Summary Card */
-    .weekly-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .weekly-label { font-size: 12px; font-weight: 800; color: var(--text-main); }
-    .weekly-rule { font-size: 11px; font-weight: 600; color: var(--text-sub); }
-
-    .weekly-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .week-col {
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .week-col.my-col {
-      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
-      border-color: #1e3a8a;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
-    }
-
-    html.dark .week-col.my-col {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-      border-color: #3b82f6;
-    }
-
-    .week-col.target-col:not(.my-col) {
-      border-color: var(--brand-accent);
-      background-color: var(--brand-tint);
-    }
-
-    .week-day-name { font-size: 11px; font-weight: 700; color: var(--text-sub); }
-    .week-col.my-col .week-day-name { color: #bfdbfe; }
-    .week-day-nums { font-size: 13px; font-weight: 800; margin-top: 2px; }
-
-    /* Calendar Month Navigation */
-    .cal-nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .cal-nav-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .cal-nav-btn.today-btn { width: auto; padding: 0 9px; font-size: 11px; font-weight: 700; }
-    .cal-month-label { font-size: 13px; font-weight: 800; min-width: 72px; text-align: center; color: var(--text-main); }
-
-    /* 6-Week Compact Calendar */
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: 0.62fr repeat(5, 1fr) 0.62fr;
-      gap: 4px;
-      text-align: center;
-      margin-bottom: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-sub);
-    }
-
-    .cal-weekdays .wd-sun { color: #e11d48; }
-    html.dark .cal-weekdays .wd-sun { color: #fb7185; }
-    .cal-weekdays .wd-sat { color: #2563eb; }
-    html.dark .cal-weekdays .wd-sat { color: #60a5fa; }
-
-    .cal-weeks { display: flex; flex-direction: column; gap: 4px; }
-
-    .cal-row {
-      display: grid;
-      grid-template-columns: 0.62fr repeat(5, 1fr) 0.62fr;
-      gap: 4px;
-    }
-
-    .cal-cell {
-      min-height: 40px;
-      border-radius: 9px;
-      padding: 4px 2px;
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 2px;
-      line-height: 1.1;
-    }
-
-    .cal-cell.is-weekend {
-      background-color: #f1f5f9;
-      border-color: rgba(203, 213, 225, 0.55);
-      align-items: center;
-      justify-content: flex-start;
-      padding: 4px 2px;
-    }
-
-    html.dark .cal-cell.is-weekend {
-      background-color: #111827;
-      border-color: rgba(51, 65, 85, 0.5);
-    }
-
-    .cal-cell.is-restricted { background-color: var(--no-bg); border-color: var(--no-border); }
-    .cal-cell.is-today { outline: 2px solid var(--brand-navy); outline-offset: -1px; }
-    html.dark .cal-cell.is-today { outline-color: #60a5fa; }
-    .cal-cell.is-other-month { opacity: 0.42; }
-
-    .cal-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; line-height: 1.1; }
-    .cal-cell.is-weekend .cal-top { justify-content: center; width: 100%; }
-
-    .cal-date { font-size: 9.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); }
-    .cal-cell.is-weekend .cal-date { font-size: 8.5px; }
-    .cal-date.sun-text { color: #e11d48; }
-    html.dark .cal-date.sun-text { color: #fb7185; }
-    .cal-date.sat-text { color: #2563eb; }
-    html.dark .cal-date.sat-text { color: #60a5fa; }
-
-    .badge-mini { font-size: 8px; font-weight: 800; padding: 1px 3px; border-radius: 4px; line-height: 1.2; white-space: nowrap; }
-    .badge-today { background-color: var(--brand-navy); color: #ffffff; }
-    html.dark .badge-today { background-color: #2563eb; }
-
-    .cal-status-pill { margin-top: 1px; padding: 2px 1px; border-radius: 5px; font-size: 9px; font-weight: 800; text-align: center; line-height: 1.1; }
-    .pill-5buje { background-color: #e11d48; color: #ffffff; }
-    .pill-holiday { background-color: var(--bg-subtle); color: #e11d48; font-size: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    html.dark .pill-holiday { color: #fda4af; }
-    .pill-normal { color: var(--text-muted); font-size: 9px; font-weight: 600; text-align: center; margin-top: 1px; line-height: 1.1; }
-
-    /* Alarm & Push Controls */
-    .alarm-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .alarm-select-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .alarm-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-
-    .alarm-select {
-      flex: 1;
-      max-width: 185px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-card);
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 700;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .alarm-download-btn {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.18);
-      transition: all 0.15s ease;
-    }
-
-    html.dark .alarm-download-btn {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-    }
-
-    .alarm-desc-below {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      text-align: center;
-      line-height: 1.5;
-      margin-top: 2px;
-    }
-
-    /* Web Push Status & iOS Notice */
-    .push-status-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .push-status-row.is-on {
-      background-color: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .push-status-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background-color: var(--bg-subtle);
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
-    .push-status-row.is-on .push-status-pill {
-      background-color: #10b981;
-      color: #ffffff;
-    }
-
-    .push-toggle-btn {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.18);
-      transition: all 0.15s ease;
-    }
-
-    html.dark .push-toggle-btn {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-    }
-
-    .push-toggle-btn.is-on {
-      background: var(--no-bg);
-      color: var(--no-text);
-      border: 1.5px solid var(--no-border);
-      box-shadow: none;
-    }
-
-    .push-test-btn {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background-color: var(--bg-subtle-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-card);
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .push-test-btn:hover:not(:disabled) {
-      background-color: var(--brand-tint);
-      border-color: var(--brand-accent);
-      color: var(--brand-accent);
-    }
-
-    .ios-notice-box {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background-color: var(--wknd-bg);
-      border: 1px solid var(--wknd-border);
-      color: var(--wknd-text);
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.45;
-      word-break: keep-all;
-    }
-
-    .ios-notice-box.show {
-      display: block;
-    }
-
-    /* Action Buttons */
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .action-btn {
-      padding: 14px 10px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow-card);
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
-      color: #ffffff;
-    }
-
-    html.dark .btn-primary {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-card);
-    }
-
-    .btn-installed {
-      background-color: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid var(--ok-border);
-      box-shadow: none;
-    }
-
-    .app-footer {
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      padding: 0 16px 24px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background-color: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 360px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-title-wrap { display: flex; align-items: center; gap: 10px; }
-
-    .modal-app-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background-color: #0f2942;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 8px rgba(15, 41, 66, 0.25);
-      flex-shrink: 0;
-    }
-
-    .modal-title { font-size: 16px; font-weight: 800; }
-
-    .modal-device-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background-color: var(--brand-tint);
-      color: var(--brand-accent);
-      margin-top: 2px;
-    }
-
-    .step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-
-    .step-card {
-      background-color: var(--bg-subtle-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-main);
-      line-height: 1.45;
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background-color: #0f2942;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    html.dark .step-num { background-color: #2563eb; }
-
-    .modal-close-btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 14px;
-      background-color: #0f2942;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    html.dark .modal-close-btn { background-color: #2563eb; }
-
-    /* Toast */
-    .toast-msg {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
+      font-family: 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.dark body {
       background-color: #0f172a;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      display: none;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: #f8fafc;
     }
-
-    html.dark .toast-msg { background-color: #f8fafc; color: #0f172a; }
-    .toast-msg.show { display: block; }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    html.dark .card {
+      background-color: #1e293b;
+      border-color: #334155;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col transition-colors duration-200">
 
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-wrap">
-        <div class="brand-badge">T5</div>
-        <div>
-          <h1 class="brand-title">트랜시스 5부제</h1>
-        </div>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#f8fafc]/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[480px] mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">T5</div>
+        <h1 class="text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white">트랜시스 5부제</h1>
       </div>
-      <button type="button" id="themeBtn" class="theme-btn" aria-label="라이트/다크 모드 전환">🌙</button>
+      <button type="button" id="themeBtn" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-base shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" aria-label="테마 전환">🌙</button>
     </div>
   </header>
 
-  <main class="main-container">
+  <main class="w-full max-w-[480px] mx-auto px-4 py-4 flex flex-col gap-3.5 flex-1">
 
-    <!-- Compact Vehicle End-Number Selector -->
-    <section id="selectorSection" class="selector-section needs-selection" aria-label="내 차번호 끝자리 선택">
-      <div class="selector-label">내 차번호 끝자리</div>
-      <div class="segment-box segment-5" role="group">
-        <button type="button" class="seg-btn" data-group="0">1,6</button>
-        <button type="button" class="seg-btn" data-group="1">2,7</button>
-        <button type="button" class="seg-btn" data-group="2">3,8</button>
-        <button type="button" class="seg-btn" data-group="3">4,9</button>
-        <button type="button" class="seg-btn" data-group="4">5,0</button>
+    <!-- Vehicle Digit Selector -->
+    <section id="selectorSection" class="p-2.5 rounded-[20px] border border-blue-200 dark:border-blue-800/60 bg-white dark:bg-slate-800/80 shadow-sm">
+      <div class="text-xs font-bold text-slate-700 dark:text-slate-300 pl-1.5 mb-2">내 차번호 끝자리</div>
+      <div class="grid grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900/80" role="group">
+        <button type="button" data-group="0" class="seg-btn py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">1,6</button>
+        <button type="button" data-group="1" class="seg-btn py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">2,7</button>
+        <button type="button" data-group="2" class="seg-btn py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">3,8</button>
+        <button type="button" data-group="3" class="seg-btn py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">4,9</button>
+        <button type="button" data-group="4" class="seg-btn py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">5,0</button>
       </div>
     </section>
 
-    <!-- Dual Split Status Card (오늘 & 내일 side-by-side) -->
-    <section class="dual-status-grid" aria-label="오늘과 내일 5부제 여부">
-      <div id="statusCardToday" class="status-half state-neutral">
-        <div class="status-top-row">
-          <span id="statusEmojiToday" class="status-emoji">⚪</span>
-          <div class="status-text-col">
-            <span id="statusDayToday" class="status-day-line">오늘</span>
-            <span id="statusStateToday" class="status-state-line">선택대기</span>
+    <!-- Dual Status Cards (오늘 / 내일) -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <div id="statusCardToday" class="card rounded-[20px] p-3.5 flex flex-col items-center text-center gap-1.5 transition-all">
+        <div class="flex items-center gap-2.5">
+          <span id="statusEmojiToday" class="text-2xl">⚪</span>
+          <div class="text-left leading-tight">
+            <div id="statusDayToday" class="text-xs font-bold text-slate-500 dark:text-slate-400">오늘(월)</div>
+            <div id="statusStateToday" class="text-base font-extrabold text-slate-900 dark:text-white">선택대기</div>
           </div>
         </div>
-        <p id="statusDetailToday" class="status-detail">끝자리를 선택해주세요.</p>
+        <p id="statusDetailToday" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">끝자리를 선택해주세요.</p>
       </div>
 
-      <div id="statusCardTomorrow" class="status-half state-neutral">
-        <div class="status-top-row">
-          <span id="statusEmojiTomorrow" class="status-emoji">⚪</span>
-          <div class="status-text-col">
-            <span id="statusDayTomorrow" class="status-day-line">내일</span>
-            <span id="statusStateTomorrow" class="status-state-line">선택대기</span>
+      <div id="statusCardTomorrow" class="card rounded-[20px] p-3.5 flex flex-col items-center text-center gap-1.5 transition-all">
+        <div class="flex items-center gap-2.5">
+          <span id="statusEmojiTomorrow" class="text-2xl">⚪</span>
+          <div class="text-left leading-tight">
+            <div id="statusDayTomorrow" class="text-xs font-bold text-slate-500 dark:text-slate-400">내일(화)</div>
+            <div id="statusStateTomorrow" class="text-base font-extrabold text-slate-900 dark:text-white">선택대기</div>
           </div>
         </div>
-        <p id="statusDetailTomorrow" class="status-detail">끝자리를 선택해주세요.</p>
+        <p id="statusDetailTomorrow" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">끝자리를 선택해주세요.</p>
       </div>
     </section>
 
-    <!-- Weekly 5-Buje Table -->
-    <section class="card">
-      <div class="weekly-meta">
-        <span class="weekly-label">이번 주 5부제</span>
-        <span id="weeklyRuleLabel" class="weekly-rule">매월 첫 월요일 변경</span>
-      </div>
-      <div class="weekly-grid">
-        <div id="wCol1" class="week-col">
-          <div class="week-day-name">월</div>
-          <div id="wNum1" class="week-day-nums">1,6</div>
-        </div>
-        <div id="wCol2" class="week-col">
-          <div class="week-day-name">화</div>
-          <div id="wNum2" class="week-day-nums">2,7</div>
-        </div>
-        <div id="wCol3" class="week-col">
-          <div class="week-day-name">수</div>
-          <div id="wNum3" class="week-day-nums">3,8</div>
-        </div>
-        <div id="wCol4" class="week-col">
-          <div class="week-day-name">목</div>
-          <div id="wNum4" class="week-day-nums">4,9</div>
-        </div>
-        <div id="wCol5" class="week-col">
-          <div class="week-day-name">금</div>
-          <div id="wNum5" class="week-day-nums">5,0</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6-Week Compact Calendar with Month Navigation -->
-    <section class="card">
-      <div class="card-header">
+    <!-- Monthly Calendar Summary Card -->
+    <section class="card rounded-[22px] p-4">
+      <div class="flex items-center justify-between mb-3">
         <div>
-          <h2 class="card-title">5부제 달력</h2>
-          <p class="card-desc">매월 첫째 월요일 요일 변경</p>
+          <h2 class="text-[15px] font-extrabold text-slate-900 dark:text-white">5부제 달력</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">주말 및 법정공휴일 제외</p>
         </div>
-        <div class="cal-nav" aria-label="달력 월 이동">
-          <button type="button" id="calPrevBtn" class="cal-nav-btn" aria-label="이전 달">‹</button>
-          <span id="calMonthLabel" class="cal-month-label">2026년 12월</span>
-          <button type="button" id="calNextBtn" class="cal-nav-btn" aria-label="다음 달">›</button>
-          <button type="button" id="calTodayBtn" class="cal-nav-btn today-btn" aria-label="이번 달로 이동">오늘</button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="calPrevBtn" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-700 dark:text-slate-200">‹</button>
+          <span id="calMonthLabel" class="text-xs font-extrabold min-w-[70px] text-center text-slate-800 dark:text-slate-100">2026년 12월</span>
+          <button type="button" id="calNextBtn" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-700 dark:text-slate-200">›</button>
         </div>
       </div>
-
-      <div class="cal-weekdays">
-        <div class="wd-sun">일</div>
-        <div>월</div>
-        <div>화</div>
-        <div>수</div>
-        <div>목</div>
-        <div>금</div>
-        <div class="wd-sat">토</div>
+      <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold mb-1.5">
+        <div class="text-rose-600 dark:text-rose-400">일</div>
+        <div class="text-slate-500 dark:text-slate-400">월</div>
+        <div class="text-slate-500 dark:text-slate-400">화</div>
+        <div class="text-slate-500 dark:text-slate-400">수</div>
+        <div class="text-slate-500 dark:text-slate-400">목</div>
+        <div class="text-slate-500 dark:text-slate-400">금</div>
+        <div class="text-blue-600 dark:text-blue-400">토</div>
       </div>
-
-      <div id="calendarGrid" class="cal-weeks"></div>
+      <div id="calendarGrid" class="flex flex-col gap-1"></div>
     </section>
 
-    <!-- Customizable .ics Calendar Export Card -->
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title-row">
-            <h2 class="card-title">📅 캘린더로 알림 받기</h2>
-            <span class="lab-badge">실험실</span>
-          </div>
-        </div>
+    <!-- 1. 캘린더로 알림 받기 (실험실 배지 제거 -> 정식 기능) -->
+    <section class="card rounded-[22px] p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-[15px] font-extrabold text-slate-900 dark:text-white">📅 캘린더로 알림 받기</h2>
       </div>
-
-      <div class="alarm-controls">
-        <div class="alarm-select-wrap">
-          <label for="alarmMonthsSelect" class="alarm-label">등록 기간</label>
-          <select id="alarmMonthsSelect" class="alarm-select">
-            <option value="1">1개월</option>
-            <option value="2">2개월</option>
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <label for="alarmMonthsSelect" class="text-[13px] font-bold text-slate-700 dark:text-slate-200">등록 기간</label>
+          <select id="alarmMonthsSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[13px] font-bold text-slate-900 dark:text-white">
             <option value="3">3개월</option>
             <option value="6" selected>6개월</option>
-            <option value="9">9개월</option>
             <option value="12">12개월</option>
-            <option value="18">18개월</option>
-            <option value="24">24개월</option>
           </select>
         </div>
-
-        <div class="alarm-select-wrap">
-          <label for="alarmTimeSelect" class="alarm-label">알림 울림 시간</label>
-          <select id="alarmTimeSelect" class="alarm-select">
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <label for="alarmTimeSelect" class="text-[13px] font-bold text-slate-700 dark:text-slate-200">알림 울림 시간</label>
+          <select id="alarmTimeSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[13px] font-bold text-slate-900 dark:text-white">
             <option value="-240">전날 20:00</option>
             <option value="-180">전날 21:00</option>
             <option value="-120">전날 22:00</option>
@@ -1049,1302 +139,274 @@
             <option value="480">당일 08:00</option>
           </select>
         </div>
-
-        <button type="button" id="downloadIcsBtn" class="alarm-download-btn">
+        <button type="button" id="downloadIcsBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-sm active:scale-[0.98] transition-all">
           <span id="downloadIcsBtnText">6개월 치 캘린더(.ics) 다운로드</span>
         </button>
-
-        <p id="alarmCardDesc" class="alarm-desc-below">공휴일·면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다.<br>회사 사정에 따라 5부제 운영 일정이 변경될 수 있습니다.</p>
+        <p id="alarmCardDesc" class="text-[11.5px] text-slate-500 dark:text-slate-400 text-center leading-relaxed">
+          공휴일·면제일을 제외한 향후 6개월 5부제 제한일만 등록됩니다.
+        </p>
       </div>
     </section>
 
-    <!-- Version 2: Web Push Notification Card (Lab / Experimental) -->
-    <section class="card" aria-label="웹푸시로 알림 받기">
-      <div class="card-header">
+    <!-- 2. 웹푸시로 알림 받기 ('실험실' -> '준비중' 배지로 변경) -->
+    <section class="card rounded-[22px] p-4">
+      <div class="flex items-start justify-between gap-2 mb-3">
         <div>
-          <div class="card-title-row">
-            <h2 class="card-title">🔔 웹푸시로 알림 받기</h2>
-            <span class="lab-badge">실험실</span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h2 class="text-[15px] font-extrabold text-slate-900 dark:text-white">🔔 웹푸시로 알림 받기</h2>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-600">준비중</span>
           </div>
-          <p class="card-desc">별도 앱(APK) 설치 없이, 앱이 꺼져 있어도 5부제 알림을 받을 수 있습니다.</p>
+          <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-1">
+            서버 연동 마무리 작업 중입니다. 현재는 위 <strong class="text-slate-700 dark:text-slate-200">캘린더로 알림 받기</strong>를 이용해 주세요.
+          </p>
         </div>
       </div>
 
-      <div class="alarm-controls">
-        <div id="iosPushNotice" class="ios-notice-box">
-          아이폰(iOS)은 사파리 공유 버튼(□↑) → <strong>[홈 화면에 추가]</strong> 후 앱 아이콘으로 열어야 푸시 알림을 받을 수 있습니다.
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[12.5px] font-bold text-slate-700 dark:text-slate-200">
+          <span>이 기기 알림 상태</span>
+          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">준비중</span>
         </div>
-
-        <div id="pushStatusRow" class="push-status-row">
-          <span id="pushStatusText">이 기기 알림 상태: 꺼짐</span>
-          <span id="pushStatusPill" class="push-status-pill">OFF</span>
-        </div>
-
-        <div class="alarm-select-wrap">
-          <label for="pushAlarmTimeSelect" class="alarm-label">알림 울림 시간</label>
-          <select id="pushAlarmTimeSelect" class="alarm-select">
-            <option value="-240">전날 20:00</option>
-            <option value="-180">전날 21:00</option>
-            <option value="-120">전날 22:00</option>
-            <option value="-60">전날 23:00</option>
-            <option value="300">당일 05:00</option>
-            <option value="360" selected>당일 06:00</option>
-            <option value="420">당일 07:00</option>
-            <option value="480">당일 08:00</option>
-          </select>
-        </div>
-
-        <button type="button" id="pushToggleBtn" class="push-toggle-btn">
-          <span id="pushToggleBtnText">웹 푸시 알림 켜기</span>
+        <button type="button" disabled class="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 text-sm font-extrabold cursor-not-allowed">
+          웹 푸시 알림 켜기 (준비중)
         </button>
-
-        <button type="button" id="pushTestBtn" class="push-test-btn">
-          <span id="pushTestBtnText">⏱️ 5초 후 테스트 알림 울리기</span>
-        </button>
-
-        <p id="pushWorkerHint" class="alarm-desc-below">선택한 끝자리와 시간 기준으로 5부제 대상일만 알림을 보냅니다.</p>
       </div>
-    </section>
-
-    <!-- Share & Add to Home Screen -->
-    <section class="action-grid">
-      <button type="button" id="shareAppBtn" class="action-btn btn-primary">
-        <span>🔗 링크 공유하기</span>
-      </button>
-      <button type="button" id="installAppBtn" class="action-btn btn-secondary">
-        <span id="installBtnText">📱 홈 화면에 추가</span>
-      </button>
     </section>
 
   </main>
 
-  <footer class="app-footer">
+  <footer class="text-center text-[11px] text-slate-400 dark:text-slate-500 pb-6 px-4">
     오류 제보 및 개선 의견 : 송경민
   </footer>
 
-  <!-- Install / KakaoTalk iOS Guide Modal -->
-  <div id="installModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div class="modal-title-wrap">
-          <div class="modal-app-icon">T5</div>
-          <div>
-            <h3 id="modalTitle" class="modal-title">홈 화면에 추가 안내</h3>
-            <span id="modalDeviceBadge" class="modal-device-badge">스마트폰 브라우저</span>
-          </div>
-        </div>
-        <button type="button" id="modalXBtn" style="font-size:18px; padding:4px 8px;" aria-label="닫기">✕</button>
-      </div>
-      <p id="modalSubtitle" style="font-size:12px; color:var(--text-sub); line-height:1.45;">
-        바탕화면에 추가하면 남색 <strong>T5</strong> 앱 아이콘이 생성되어 일반 앱처럼 1초 만에 5부제를 확인할 수 있습니다.
-      </p>
-      <div id="modalStepsContainer" class="step-list"></div>
-      <button type="button" id="modalCloseBtn" class="modal-close-btn">확인했습니다</button>
-    </div>
-  </div>
-
   <!-- Toast -->
-  <div id="toastMsg" class="toast-msg"></div>
+  <div id="toastMsg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold px-4 py-2.5 rounded-full shadow-lg hidden whitespace-nowrap"></div>
 
   <script>
     (function () {
-      'use strict';
-
-      /* ---------- Version 2 Web Push Config (Cloudflare Worker) ---------- */
-      const PUSH_API_BASE = 'https://transys5-push.skm0718.workers.dev';
-      const VAPID_PUBLIC_KEY = 'BEALMpDJdNVUdMtNPWRYLV7TyGaT9NxyWLldfR6gw1Jx3YCbj4MofUqQ-mpS1EubPUrTdH8KqWcFDbXlWfVD33M';
-
-      var STORAGE_GROUP_KEY = 'transys5_group';
-      var STORAGE_THEME_KEY = 'transys5_theme';
-      var STORAGE_ALARM_KEY = 'transys5_alarm_min';
-      var STORAGE_MONTHS_KEY = 'transys5_alarm_months';
-      var STORAGE_PUSH_ENABLED_KEY = 'transys5_push_enabled';
-      var STORAGE_PUSH_TIME_KEY = 'transys5_push_time_min';
-      var STORAGE_PUSH_GROUP_KEY = 'transys5_push_group';
-
-      // Theme init: follow saved preference, otherwise match device OS color scheme
-      try {
-        var savedTheme = window.localStorage.getItem(STORAGE_THEME_KEY);
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else if (savedTheme === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {
-        try {
-          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        } catch (err) {
-          document.documentElement.classList.remove('dark');
-        }
-      }
-
-      /* ---------- KakaoTalk In-App Browser Detection ---------- */
-      function getUserAgentLower() {
-        try { return (navigator.userAgent || '').toLowerCase(); } catch (e) { return ''; }
-      }
-
-      function isKakaoInApp() {
-        return getUserAgentLower().indexOf('kakaotalk') !== -1;
-      }
-
-      function getDeviceType() {
-        var ua = getUserAgentLower();
-        if (/iphone|ipad|ipod/.test(ua)) return 'ios';
-        if (/android/.test(ua)) return 'android';
-        return 'desktop';
-      }
-
-      function openInExternalBrowserAndroid() {
-        try {
-          var targetUrl = window.location.href;
-          window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
-        } catch (e) {}
-      }
-
-      function showKakaoIosGuideModal() {
-        var title = document.getElementById('modalTitle');
-        var badge = document.getElementById('modalDeviceBadge');
-        var sub = document.getElementById('modalSubtitle');
-        var steps = document.getElementById('modalStepsContainer');
-        var modal = document.getElementById('installModal');
-        if (!title || !badge || !sub || !steps || !modal) return;
-
-        title.textContent = 'Safari로 열어주세요';
-        badge.textContent = 'iOS 카카오톡 브라우저';
-        sub.innerHTML = '홈 화면에 추가하려면 우측 하단 <strong>[···]</strong> → <strong>[다른 브라우저로 열기 (Safari)]</strong>를 눌러주세요.';
-        steps.innerHTML =
-          '<div class="step-card"><span class="step-num">1</span><div>화면 우측 하단의 <strong>··· (더보기)</strong> 버튼을 터치하세요.</div></div>' +
-          '<div class="step-card"><span class="step-num">2</span><div>메뉴에서 <strong>다른 브라우저로 열기 (Safari)</strong>를 선택하세요.</div></div>' +
-          '<div class="step-card"><span class="step-num">3</span><div>Safari에서 <strong>공유(□↑) → 홈 화면에 추가</strong>를 누르시면 됩니다.</div></div>';
-        modal.classList.add('open');
-      }
-
-      function handleKakaoEscapeOnInstallClick() {
-        if (!isKakaoInApp()) return false;
-        var device = getDeviceType();
-        if (device === 'android') {
-          openInExternalBrowserAndroid();
-          return true;
-        } else if (device === 'ios') {
-          showKakaoIosGuideModal();
-          return true;
-        }
-        return false;
-      }
-
-      var GROUPS = [
-        { id: 0, label: '1, 6', compact: '1,6' },
-        { id: 1, label: '2, 7', compact: '2,7' },
-        { id: 2, label: '3, 8', compact: '3,8' },
-        { id: 3, label: '4, 9', compact: '4,9' },
-        { id: 4, label: '5, 0', compact: '5,0' }
+      const GROUPS = [
+        { id: 0, compact: '1,6' },
+        { id: 1, compact: '2,7' },
+        { id: 2, compact: '3,8' },
+        { id: 3, compact: '4,9' },
+        { id: 4, compact: '5,0' }
       ];
-
-      var ALARM_TIME_LABELS = {
-        '-240': '전날 20:00',
-        '-180': '전날 21:00',
-        '-120': '전날 22:00',
-        '-60': '전날 23:00',
-        '300': '당일 05:00',
-        '360': '당일 06:00',
-        '420': '당일 07:00',
-        '480': '당일 08:00'
-      };
-
-      var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
-
-      // 2026, 2027, 2028 South Korean Public Holidays & Substitute Holidays
-      var HOLIDAYS = {
-        '2026-01-01': '신정',
-        '2026-02-16': '설날 연휴',
-        '2026-02-17': '설날',
-        '2026-02-18': '설날 연휴',
-        '2026-03-01': '삼일절',
-        '2026-03-02': '대체공휴일',
-        '2026-05-05': '어린이날',
-        '2026-05-24': '부처님오신날',
-        '2026-05-25': '대체공휴일',
-        '2026-06-06': '현충일',
-        '2026-08-15': '광복절',
-        '2026-08-17': '대체공휴일',
-        '2026-09-24': '추석 연휴',
-        '2026-09-25': '추석',
-        '2026-09-26': '추석 연휴',
-        '2026-10-03': '개천절',
-        '2026-10-05': '대체공휴일',
-        '2026-10-09': '한글날',
+      const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+      const HOLIDAYS = {
         '2026-12-25': '성탄절',
-        '2027-01-01': '신정',
-        '2027-02-06': '설날 연휴',
-        '2027-02-07': '설날',
-        '2027-02-08': '설날 연휴',
-        '2027-02-09': '대체공휴일',
-        '2027-03-01': '삼일절',
-        '2027-05-05': '어린이날',
-        '2027-05-13': '부처님오신날',
-        '2027-06-06': '현충일',
-        '2027-08-15': '광복절',
-        '2027-08-16': '대체공휴일',
-        '2027-09-14': '추석 연휴',
-        '2027-09-15': '추석',
-        '2027-09-16': '추석 연휴',
-        '2027-10-03': '개천절',
-        '2027-10-04': '대체공휴일',
-        '2027-10-09': '한글날',
-        '2027-10-11': '대체공휴일',
-        '2027-12-25': '성탄절',
-        '2027-12-27': '대체공휴일',
-        '2028-01-01': '신정',
-        '2028-01-26': '설날 연휴',
-        '2028-01-27': '설날',
-        '2028-01-28': '설날 연휴',
-        '2028-03-01': '삼일절',
-        '2028-05-02': '부처님오신날',
-        '2028-05-05': '어린이날',
-        '2028-06-06': '현충일',
-        '2028-08-15': '광복절',
-        '2028-10-02': '추석 연휴',
-        '2028-10-03': '추석',
-        '2028-10-04': '추석 연휴',
-        '2028-10-05': '대체공휴일',
-        '2028-10-09': '한글날',
-        '2028-12-25': '성탄절'
+        '2027-01-01': '신정'
       };
 
-      var nowInit = new Date();
-      var appState = {
-        selectedGroup: null,
-        calYear: nowInit.getFullYear(),
-        calMonth: nowInit.getMonth(),
-        deferredPrompt: null,
-        toastTimer: null,
-        pushEnabled: false,
-        pushTime: '360',
-        pushGroup: null,
-        swRegistration: null,
-        testCountdownTimer: null,
-        testTimeoutTimer: null,
-        testRunning: false
+      let state = {
+        selectedGroup: 0,
+        calYear: 2026,
+        calMonth: 11 // 12월
       };
 
-      /* ---------- Safe Storage ---------- */
-      function safeGetStorage(key) {
-        try { return window.localStorage.getItem(key); } catch (e) { return null; }
-      }
-      function safeSetStorage(key, value) {
-        try { window.localStorage.setItem(key, String(value)); } catch (e) {}
-      }
-      function safeRemoveStorage(key) {
-        try { window.localStorage.removeItem(key); } catch (e) {}
+      function showToast(msg) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
-      /* ---------- Date Helpers ---------- */
-      function pad2(num) { return num < 10 ? '0' + num : String(num); }
-      function toDateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-      function toICSDate(d) { return String(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
-      function isSameDate(a, b) {
-        return a.getFullYear() === b.getFullYear() &&
-               a.getMonth() === b.getMonth() &&
-               a.getDate() === b.getDate();
-      }
-      function getFirstMondayOfMonth(year, monthIndex) {
-        var d = new Date(year, monthIndex, 1);
-        var dow = d.getDay();
-        var offset = (dow === 0) ? 1 : (dow === 1 ? 0 : 8 - dow);
-        return new Date(year, monthIndex, 1 + offset);
-      }
-
-      /* ---------- Rotation Logic ---------- */
-      function getEffectiveMonthInfo(dateObj) {
-        var y = dateObj.getFullYear();
-        var m = dateObj.getMonth();
-        var clean = new Date(y, m, dateObj.getDate());
-        var firstMon = getFirstMondayOfMonth(y, m);
-        if (clean < firstMon) {
-          var prevDate = new Date(y, m - 1, 1);
-          var py = prevDate.getFullYear();
-          var pm = prevDate.getMonth();
-          return { year: py, monthIndex: pm, startDate: getFirstMondayOfMonth(py, pm), isChangeDay: false };
-        }
-        return { year: y, monthIndex: m, startDate: firstMon, isChangeDay: isSameDate(clean, firstMon) };
-      }
-
-      function getScheduleForDate(dateObj) {
-        var eff = getEffectiveMonthInfo(dateObj);
-        var monthDiff = (eff.year - 2026) * 12 + (eff.monthIndex - 11);
-        var shift = ((monthDiff % 5) + 5) % 5;
-        var schedule = {};
-        for (var wd = 1; wd <= 5; wd++) {
-          schedule[wd] = ((wd - 1) + shift) % 5;
-        }
-        return { effective: eff, schedule: schedule };
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+      function toDateKey(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+      function getFirstMonday(y, m) {
+        const d = new Date(y, m, 1);
+        const dow = d.getDay();
+        return new Date(y, m, 1 + (dow === 0 ? 1 : dow === 1 ? 0 : 8 - dow));
       }
 
       function evaluateDay(dateObj, groupId) {
-        var dow = dateObj.getDay();
-        var isWeekend = (dow === 0 || dow === 6);
-        var key = toDateKey(dateObj);
-        var holidayName = HOLIDAYS[key] || null;
-        var schInfo = getScheduleForDate(dateObj);
-        var restrictedGroupId = isWeekend ? null : schInfo.schedule[dow];
-        var isMyRestricted = (groupId !== null && !isWeekend && restrictedGroupId === groupId);
+        const dow = dateObj.getDay();
+        const isWeekend = dow === 0 || dow === 6;
+        const holidayName = HOLIDAYS[toDateKey(dateObj)] || null;
+        const firstMon = getFirstMonday(dateObj.getFullYear(), dateObj.getMonth());
+        let ey = dateObj.getFullYear(), em = dateObj.getMonth();
+        if (dateObj < firstMon) {
+          const prev = new Date(ey, em - 1, 1);
+          ey = prev.getFullYear(); em = prev.getMonth();
+        }
+        const shift = (((ey - 2026) * 12 + (em - 11)) % 5 + 5) % 5;
+        const schedule = {};
+        for (let wd = 1; wd <= 5; wd++) schedule[wd] = ((wd - 1) + shift) % 5;
+        const restrictedGroupId = isWeekend ? null : schedule[dow];
         return {
-          isWeekend: isWeekend,
-          holidayName: holidayName,
-          restrictedGroupId: restrictedGroupId,
-          isMyRestricted: isMyRestricted,
-          weekdayName: WEEKDAYS[dow],
-          effective: schInfo.effective,
-          schedule: schInfo.schedule
+          isWeekend, holidayName, restrictedGroupId,
+          isMyRestricted: groupId !== null && !isWeekend && restrictedGroupId === groupId,
+          weekdayName: WEEKDAYS[dow], schedule
         };
       }
 
-      /* ---------- PWA Icons & Service Worker (/sw.js) ---------- */
-      function setupAppIconsAndPWA() {
-        try {
-          var canvas = document.createElement('canvas');
-          canvas.width = 192;
-          canvas.height = 192;
-          var ctx = canvas.getContext('2d');
-          if (ctx) {
-            ctx.fillStyle = '#0F2942';
-            if (typeof ctx.roundRect === 'function') {
-              ctx.beginPath();
-              ctx.roundRect(0, 0, 192, 192, 42);
-              ctx.fill();
-            } else {
-              ctx.fillRect(0, 0, 192, 192);
-            }
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 84px system-ui, -apple-system, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('T5', 96, 101);
+      function renderStatus(prefix, dateObj) {
+        const st = evaluateDay(dateObj, state.selectedGroup);
+        const card = document.getElementById('statusCard' + prefix);
+        const emoji = document.getElementById('statusEmoji' + prefix);
+        const day = document.getElementById('statusDay' + prefix);
+        const label = document.getElementById('statusState' + prefix);
+        const detail = document.getElementById('statusDetail' + prefix);
 
-            var pngUrl = canvas.toDataURL('image/png');
-            var appleLink = document.getElementById('appleTouchIconLink');
-            if (appleLink) appleLink.setAttribute('href', pngUrl);
+        day.textContent = (prefix === 'Today' ? '오늘' : '내일') + `(${st.weekdayName})`;
+        card.className = 'card rounded-[20px] p-3.5 flex flex-col items-center text-center gap-1.5 transition-all';
 
-            var favLink = document.getElementById('faviconLink');
-            if (favLink) {
-              favLink.setAttribute('type', 'image/png');
-              favLink.setAttribute('href', pngUrl);
-            }
-          }
-        } catch (e) {}
-
-        // Register real /sw.js for Web Push (fails gracefully in preview mode)
-        try {
-          if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js')
-              .then(function (reg) {
-                appState.swRegistration = reg;
-              })
-              .catch(function () {
-                // Graceful no-op when /sw.js is not present in preview environment
-              });
-          }
-        } catch (e) {}
-      }
-
-      /* ---------- Toast ---------- */
-      function showToast(msg) {
-        try {
-          var el = document.getElementById('toastMsg');
-          if (!el) return;
-          el.textContent = msg;
-          el.classList.add('show');
-          if (appState.toastTimer) clearTimeout(appState.toastTimer);
-          appState.toastTimer = setTimeout(function () {
-            el.classList.remove('show');
-          }, 3200);
-        } catch (e) {}
-      }
-
-      /* ---------- Theme ---------- */
-      function updateThemeIcon() {
-        var btn = document.getElementById('themeBtn');
-        if (!btn) return;
-        var isDark = document.documentElement.classList.contains('dark');
-        btn.textContent = isDark ? '☀️' : '🌙';
-      }
-
-      function toggleTheme() {
-        try {
-          var isDark = document.documentElement.classList.toggle('dark');
-          safeSetStorage(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
-          updateThemeIcon();
-        } catch (e) {}
-      }
-
-      /* ---------- Device Detection & Install Modal ---------- */
-      function getUserAgentLower() {
-        try { return (navigator.userAgent || '').toLowerCase(); } catch (e) { return ''; }
-      }
-
-      function isKakaoInApp() {
-        return getUserAgentLower().indexOf('kakaotalk') !== -1;
-      }
-
-      function getDeviceType() {
-        var ua = getUserAgentLower();
-        if (/iphone|ipad|ipod/.test(ua)) return 'ios';
-        if (/android/.test(ua)) return 'android';
-        return 'desktop';
-      }
-
-      function isStandaloneMode() {
-        try {
-          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-                 (window.navigator && window.navigator.standalone === true);
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function updateInstallButtonUI() {
-        var btn = document.getElementById('installAppBtn');
-        var txt = document.getElementById('installBtnText');
-        if (!btn || !txt) return;
-        if (isStandaloneMode()) {
-          btn.className = 'action-btn btn-installed';
-          txt.textContent = '✓ 홈 화면에 추가됨';
-          btn.disabled = true;
-        } else {
-          btn.className = 'action-btn btn-secondary';
-          txt.textContent = '📱 홈 화면에 추가';
-          btn.disabled = false;
-        }
-      }
-
-      function openInstallModal() {
-        var device = getDeviceType();
-        var title = document.getElementById('modalTitle');
-        var badge = document.getElementById('modalDeviceBadge');
-        var sub = document.getElementById('modalSubtitle');
-        var steps = document.getElementById('modalStepsContainer');
-        var modal = document.getElementById('installModal');
-        if (!title || !badge || !sub || !steps || !modal) return;
-
-        title.textContent = '홈 화면에 추가 안내';
-        sub.innerHTML = '바탕화면에 추가하면 남색 <strong>T5</strong> 앱 아이콘이 생성되어 일반 앱처럼 1초 만에 5부제를 확인할 수 있습니다.';
-
-        if (device === 'ios') {
-          badge.textContent = 'iPhone / iPad (Safari)';
-          steps.innerHTML =
-            '<div class="step-card"><span class="step-num">1</span><div>하단 브라우저 메뉴에서 <strong>공유 아이콘(□↑)</strong>을 터치하세요.</div></div>' +
-            '<div class="step-card"><span class="step-num">2</span><div>메뉴를 아래로 내려 <strong>홈 화면에 추가</strong>를 선택하세요.</div></div>' +
-            '<div class="step-card"><span class="step-num">3</span><div>우측 상단 <strong>추가</strong>를 누르면 바탕화면에 T5 아이콘이 생성됩니다.</div></div>';
-        } else if (device === 'android') {
-          badge.textContent = 'Android 스마트폰';
-          steps.innerHTML =
-            '<div class="step-card"><span class="step-num">1</span><div>브라우저 우측 상단 <strong>더보기(⋮)</strong> 메뉴를 누르세요.</div></div>' +
-            '<div class="step-card"><span class="step-num">2</span><div><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 선택하세요.</div></div>' +
-            '<div class="step-card"><span class="step-num">3</span><div>확인 창에서 <strong>추가</strong>를 누르면 즉시 아이콘이 생성됩니다.</div></div>';
-        } else {
-          badge.textContent = 'PC 브라우저';
-          steps.innerHTML =
-            '<div class="step-card"><span class="step-num">1</span><div>주소창 우측의 <strong>설치(⊕)</strong> 또는 <strong>즐겨찾기(★)</strong> 아이콘을 눌러 저장하세요.</div></div>' +
-            '<div class="step-card"><span class="step-num">2</span><div>스마트폰에서 접속하시면 홈 화면에 T5 앱으로 바로 추가할 수 있습니다.</div></div>';
-        }
-        modal.classList.add('open');
-      }
-
-      function closeInstallModal() {
-        var modal = document.getElementById('installModal');
-        if (modal) modal.classList.remove('open');
-      }
-
-      function handleInstallClick() {
-        if (handleKakaoEscapeOnInstallClick()) return;
-        try {
-          if (appState.deferredPrompt) {
-            appState.deferredPrompt.prompt();
-            appState.deferredPrompt.userChoice.then(function (choice) {
-              if (choice && choice.outcome === 'accepted') showToast('홈 화면에 추가되었습니다!');
-              appState.deferredPrompt = null;
-            }).catch(function () { openInstallModal(); });
-            return;
-          }
-        } catch (e) {}
-        openInstallModal();
-      }
-
-      /* ---------- Share Link ---------- */
-      function fallbackCopy(text) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('링크가 복사되었습니다! 카톡방에 붙여넣으세요.');
-        } catch (e) {
-          showToast('주소창의 링크를 직접 복사해 공유해 주세요.');
-        }
-      }
-
-      function shareApp() {
-        var shareUrl = window.location.href;
-        try {
-          if (navigator.share) {
-            navigator.share({
-              title: '트랜시스 5부제',
-              text: '트랜시스 5부제',
-              url: shareUrl
-            }).catch(function (err) {
-              if (!err || err.name !== 'AbortError') fallbackCopy(shareUrl);
-            });
-            return;
-          }
-        } catch (e) {}
-        fallbackCopy(shareUrl);
-      }
-
-      /* ---------- .ics Calendar Export ---------- */
-      function getSelectedMonths() {
-        var sel = document.getElementById('alarmMonthsSelect');
-        var val = sel ? parseInt(sel.value, 10) : 6;
-        if (isNaN(val) || val < 1 || val > 24) return 6;
-        return val;
-      }
-
-      function updateAlarmDurationUI() {
-        var months = getSelectedMonths();
-        var descEl = document.getElementById('alarmCardDesc');
-        var btnTextEl = document.getElementById('downloadIcsBtnText');
-        if (descEl) {
-          descEl.innerHTML = '공휴일·면제일을 제외한 향후 ' + months + '개월 5부제 제한일만 등록됩니다.<br>회사 사정에 따라 5부제 운영 일정이 변경될 수 있습니다.';
-        }
-        if (btnTextEl) {
-          btnTextEl.textContent = months + '개월 치 캘린더(.ics) 다운로드';
-        }
-      }
-
-      function getAlarmTriggerFromMinutes(minVal) {
-        var map = {
-          '-240': '-PT4H',
-          '-180': '-PT3H',
-          '-120': '-PT2H',
-          '-60': '-PT1H',
-          '300': 'PT5H',
-          '360': 'PT6H',
-          '420': 'PT7H',
-          '480': 'PT8H'
-        };
-        return map[String(minVal)] || 'PT6H';
-      }
-
-      function formatDTStampUTC(d) {
-        return String(d.getUTCFullYear()) +
-          pad2(d.getUTCMonth() + 1) +
-          pad2(d.getUTCDate()) + 'T' +
-          pad2(d.getUTCHours()) +
-          pad2(d.getUTCMinutes()) +
-          pad2(d.getUTCSeconds()) + 'Z';
-      }
-
-      function downloadCalendarICS() {
-        if (appState.selectedGroup === null) {
-          showToast('먼저 내 차번호 끝자리를 선택해 주세요.');
-          return;
-        }
-        try {
-          var months = getSelectedMonths();
-          var sel = document.getElementById('alarmTimeSelect');
-          var alarmMinutes = sel ? sel.value : '360';
-          var triggerStr = getAlarmTriggerFromMinutes(alarmMinutes);
-          var groupCompact = GROUPS[appState.selectedGroup].compact;
-          var dtStamp = formatDTStampUTC(new Date());
-
-          var today = new Date();
-          var cleanToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-          var endDate = new Date(cleanToday.getFullYear(), cleanToday.getMonth() + months, cleanToday.getDate());
-
-          var lines = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Transys 5buje//KR',
-            'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH',
-            'X-WR-CALNAME:트랜시스 5부제 (' + groupCompact + ')',
-            'X-WR-TIMEZONE:Asia/Seoul'
-          ];
-
-          var count = 0;
-          var cursor = new Date(cleanToday.getFullYear(), cleanToday.getMonth(), cleanToday.getDate());
-          while (cursor < endDate) {
-            var st = evaluateDay(cursor, appState.selectedGroup);
-            if (st.isMyRestricted && !st.holidayName) {
-              var nextDay = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
-              var dtStart = toICSDate(cursor);
-              var dtEnd = toICSDate(nextDay);
-              lines.push('BEGIN:VEVENT');
-              lines.push('UID:transys-5buje-' + dtStart + '-' + appState.selectedGroup + '@transys5.pages.dev');
-              lines.push('DTSTAMP:' + dtStamp);
-              lines.push('DTSTART;VALUE=DATE:' + dtStart);
-              lines.push('DTEND;VALUE=DATE:' + dtEnd);
-              lines.push('SUMMARY:[5부제] 차량 운행 제한 (끝자리 ' + groupCompact + ')');
-              lines.push('DESCRIPTION:트랜시스 차량 5부제 운행 제한일입니다. (매월 첫 번째 월요일 요일 변경 / 회사 사정에 따라 5부제 운영 일정이 변경될 수 있습니다.)');
-              lines.push('TRANSP:TRANSPARENT');
-              lines.push('BEGIN:VALARM');
-              lines.push('ACTION:DISPLAY');
-              lines.push('DESCRIPTION:[5부제] 내 차(끝자리 ' + groupCompact + ') 운행 제한일 알림');
-              lines.push('TRIGGER:' + triggerStr);
-              lines.push('END:VALARM');
-              lines.push('END:VEVENT');
-              count++;
-            }
-            cursor.setDate(cursor.getDate() + 1);
-          }
-          lines.push('END:VCALENDAR');
-
-          var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'transys_5buje_' + months + 'months.ics';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () {
-            try { URL.revokeObjectURL(url); } catch (e) {}
-          }, 1500);
-          showToast(months + '개월 치 5부제 알림 파일이 생성되었습니다! (' + count + '일)');
-        } catch (e) {
-          showToast('캘린더 파일 생성 중 오류가 발생했습니다.');
-        }
-      }
-
-      /* ---------- Version 2: Web Push Helpers & Test Notification ---------- */
-      function urlBase64ToUint8Array(base64String) {
-        var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-        var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-        var rawData = window.atob(base64);
-        var outputArray = new Uint8Array(rawData.length);
-        for (var i = 0; i < rawData.length; ++i) {
-          outputArray[i] = rawData.charCodeAt(i);
-        }
-        return outputArray;
-      }
-
-      function isPushConfigured() {
-        return Boolean(PUSH_API_BASE && VAPID_PUBLIC_KEY);
-      }
-
-      function updateIosPushNotice() {
-        var box = document.getElementById('iosPushNotice');
-        if (!box) return;
-        if (getDeviceType() === 'ios' && !isStandaloneMode()) {
-          box.classList.add('show');
-        } else {
-          box.classList.remove('show');
-        }
-      }
-
-      function updatePushUI() {
-        var row = document.getElementById('pushStatusRow');
-        var statusText = document.getElementById('pushStatusText');
-        var pill = document.getElementById('pushStatusPill');
-        var btn = document.getElementById('pushToggleBtn');
-        var btnText = document.getElementById('pushToggleBtnText');
-        var hint = document.getElementById('pushWorkerHint');
-        if (!row || !statusText || !pill || !btn || !btnText) return;
-
-        if (appState.pushEnabled) {
-          var groupLabel = (appState.pushGroup !== null && GROUPS[appState.pushGroup])
-            ? GROUPS[appState.pushGroup].compact
-            : (appState.selectedGroup !== null ? GROUPS[appState.selectedGroup].compact : '-');
-          var timeLabel = ALARM_TIME_LABELS[String(appState.pushTime)] || '당일 06:00';
-
-          row.classList.add('is-on');
-          statusText.textContent = '구독 중: 끝자리 [' + groupLabel + '] · ' + timeLabel;
-          pill.textContent = 'ON';
-          btn.classList.add('is-on');
-          btnText.textContent = '웹 푸시 알림 끄기';
-        } else {
-          row.classList.remove('is-on');
-          statusText.textContent = '이 기기 알림 상태: 꺼짐';
-          pill.textContent = 'OFF';
-          btn.classList.remove('is-on');
-          btnText.textContent = '웹 푸시 알림 켜기';
-        }
-
-        if (hint) {
-          hint.textContent = '선택한 끝자리와 시간 기준으로 5부제 대상일만 알림을 보냅니다.';
-        }
-      }
-
-      function setTestButtonCountdown(secLeft) {
-        var testBtn = document.getElementById('pushTestBtn');
-        var testText = document.getElementById('pushTestBtnText');
-        if (!testBtn || !testText) return;
-
-        if (secLeft > 0) {
-          testBtn.disabled = true;
-          testText.textContent = '⏳ ' + secLeft + '초 후 테스트 알림 울림...';
-        } else {
-          testBtn.disabled = false;
-          testText.textContent = '⏱️ 5초 후 테스트 알림 울리기';
-        }
-      }
-
-      async function triggerTestNotification() {
-        try {
-          if (!('Notification' in window)) {
-            throw new Error('Notification API가 지원되지 않습니다.');
-          }
-
-          var permission = Notification.permission;
-          if (permission === 'default') {
-            permission = await Notification.requestPermission();
-          }
-          if (permission !== 'granted') {
-            var permErr = new Error('권한 상태: ' + permission);
-            permErr.name = 'NotAllowedError';
-            throw permErr;
-          }
-
-          var groupText = (appState.selectedGroup !== null && GROUPS[appState.selectedGroup])
-            ? '끝자리 [' + GROUPS[appState.selectedGroup].compact + ']'
-            : '전체 5부제';
-          var title = '트랜시스 5부제 테스트 알림';
-          // Bare-minimum options with body only (no icon, badge, vibrate, tag, or renotify)
-          var options = {
-            body: groupText + ' 5초 테스트 알림입니다.'
-          };
-
-          var pathUsed = 'fallback(new Notification)';
-          var swDiag = 'SW미지원';
-          var shownViaSW = false;
-
-          if ('serviceWorker' in navigator) {
-            try {
-              var reg = await Promise.race([
-                navigator.serviceWorker.getRegistration('/'),
-                new Promise(function (_, reject) {
-                  setTimeout(function () {
-                    var timeoutErr = new Error('SW 등록 조회 시간 초과');
-                    timeoutErr.name = 'TimeoutError';
-                    reject(timeoutErr);
-                  }, 2500);
-                })
-              ]);
-
-              if (!reg) {
-                swDiag = 'reg없음';
-              } else {
-                var activeState = reg.active ? reg.active.state : 'none';
-                var waitingState = reg.waiting ? reg.waiting.state : 'none';
-                var installingState = reg.installing ? reg.installing.state : 'none';
-                swDiag = 'active=' + activeState + ',wait=' + waitingState + ',inst=' + installingState;
-
-                if (reg.active && typeof reg.showNotification === 'function') {
-                  await reg.showNotification(title, options);
-                  shownViaSW = true;
-                  pathUsed = 'SW(reg.showNotification)';
-                }
-              }
-            } catch (swErr) {
-              var swErrName = (swErr && swErr.name) ? swErr.name : 'SWError';
-              var swErrMsg = (swErr && swErr.message) ? swErr.message : String(swErr);
-              swDiag = 'SW오류(' + swErrName + ':' + swErrMsg + ')';
-            }
-          }
-
-          if (!shownViaSW) {
-            new Notification(title, options);
-          }
-
-          showToast('표시완료 [' + pathUsed + ' | ' + swDiag + ']');
-        } catch (err) {
-          var errName = (err && err.name) ? err.name : 'Error';
-          var errMsg = (err && err.message) ? err.message : String(err);
-          showToast('알림 실패 — ' + errName + ': ' + errMsg);
-        }
-      }
-
-      function handleFiveSecTestClick() {
-        if (appState.testRunning) return;
-
-        appState.testRunning = true;
-        var secondsLeft = 5;
-        setTestButtonCountdown(secondsLeft);
-        showToast('5초 후 알림이 울립니다. 화면을 켜두거나 확인해 보세요.');
-
-        if (appState.testCountdownTimer) clearInterval(appState.testCountdownTimer);
-        if (appState.testTimeoutTimer) clearTimeout(appState.testTimeoutTimer);
-
-        appState.testCountdownTimer = setInterval(function () {
-          secondsLeft -= 1;
-          if (secondsLeft > 0) {
-            setTestButtonCountdown(secondsLeft);
-          } else {
-            clearInterval(appState.testCountdownTimer);
-            appState.testCountdownTimer = null;
-          }
-        }, 1000);
-
-        appState.testTimeoutTimer = setTimeout(function () {
-          if (appState.testCountdownTimer) {
-            clearInterval(appState.testCountdownTimer);
-            appState.testCountdownTimer = null;
-          }
-          appState.testTimeoutTimer = null;
-          appState.testRunning = false;
-          setTestButtonCountdown(0);
-          triggerTestNotification();
-        }, 5000);
-      }
-
-      function handlePushToggleClick() {
-        var pushSel = document.getElementById('pushAlarmTimeSelect');
-        var selectedTime = pushSel ? pushSel.value : '360';
-
-        // Turn OFF
-        if (appState.pushEnabled) {
-          if (!isPushConfigured()) {
-            appState.pushEnabled = false;
-            appState.pushGroup = null;
-            safeSetStorage(STORAGE_PUSH_ENABLED_KEY, '0');
-            safeRemoveStorage(STORAGE_PUSH_GROUP_KEY);
-            updatePushUI();
-            showToast('웹 푸시 알림이 해제되었습니다.');
-            return;
-          }
-
-          try {
-            if (appState.swRegistration && appState.swRegistration.pushManager) {
-              appState.swRegistration.pushManager.getSubscription().then(function (sub) {
-                if (sub) {
-                  var endpoint = sub.endpoint;
-                  sub.unsubscribe().catch(function () {});
-                  fetch(PUSH_API_BASE.replace(/\/$/, '') + '/unsubscribe', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ endpoint: endpoint })
-                  }).catch(function () {});
-                }
-              }).catch(function () {});
-            }
-          } catch (e) {}
-
-          appState.pushEnabled = false;
-          appState.pushGroup = null;
-          safeSetStorage(STORAGE_PUSH_ENABLED_KEY, '0');
-          safeRemoveStorage(STORAGE_PUSH_GROUP_KEY);
-          updatePushUI();
-          showToast('웹 푸시 알림이 해제되었습니다.');
-          return;
-        }
-
-        // Turn ON — require vehicle digit selection first
-        if (appState.selectedGroup === null) {
-          showToast('먼저 위에서 내 차번호 끝자리를 선택해 주세요.');
-          return;
-        }
-
-        // Real Web Push flow
-        if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
-          showToast('현재 브라우저에서는 웹 푸시 알림을 지원하지 않습니다.');
-          return;
-        }
-
-        Notification.requestPermission().then(function (permission) {
-          if (permission !== 'granted') {
-            showToast('브라우저 알림 권한이 허용되지 않았습니다.');
-            return;
-          }
-          var regPromise = appState.swRegistration
-            ? Promise.resolve(appState.swRegistration)
-            : navigator.serviceWorker.ready;
-
-          regPromise.then(function (reg) {
-            return reg.pushManager.subscribe({
-              userVisibleOnly: true,
-              applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-            });
-          }).then(function (subscription) {
-            return fetch(PUSH_API_BASE.replace(/\/$/, '') + '/subscribe', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                subscription: subscription,
-                group: appState.selectedGroup,
-                alarmMinutes: parseInt(selectedTime, 10)
-              })
-            }).then(function (res) {
-              if (!res.ok) throw new Error('subscribe_failed');
-              appState.pushEnabled = true;
-              appState.pushGroup = appState.selectedGroup;
-              appState.pushTime = selectedTime;
-              safeSetStorage(STORAGE_PUSH_ENABLED_KEY, '1');
-              safeSetStorage(STORAGE_PUSH_GROUP_KEY, appState.selectedGroup);
-              safeSetStorage(STORAGE_PUSH_TIME_KEY, selectedTime);
-              updatePushUI();
-              showToast('웹 푸시 알림이 설정되었습니다!');
-            });
-          }).catch(function () {
-            showToast('알림 등록 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
-          });
-        }).catch(function () {
-          showToast('알림 권한 요청 중 오류가 발생했습니다.');
-        });
-      }
-
-      /* ---------- Rendering ---------- */
-      function renderStatusHalf(cardEl, emojiEl, dayEl, stateEl, detailEl, dayPrefix, st) {
-        if (!cardEl || !emojiEl || !dayEl || !stateEl || !detailEl) return;
-        cardEl.classList.remove('state-neutral', 'state-ok', 'state-no', 'state-wknd');
-        dayEl.textContent = dayPrefix + '(' + st.weekdayName + ')';
-
-        if (appState.selectedGroup === null) {
-          cardEl.classList.add('state-neutral');
-          emojiEl.textContent = '⚪';
-          stateEl.textContent = '선택대기';
-          detailEl.textContent = '끝자리를 선택해주세요.';
-          return;
-        }
-
-        if (st.isWeekend) {
-          cardEl.classList.add('state-wknd');
-          emojiEl.textContent = '🔵';
-          stateEl.textContent = '5부제 미적용';
-          detailEl.textContent = st.weekdayName + '요일';
-        } else if (st.holidayName) {
-          cardEl.classList.add('state-wknd');
-          emojiEl.textContent = '🔵';
-          stateEl.textContent = '5부제 미적용';
-          detailEl.textContent = st.holidayName;
+        if (st.isWeekend || st.holidayName) {
+          card.classList.add('!bg-blue-50', 'dark:!bg-blue-950/40', '!border-blue-200', 'dark:!border-blue-800');
+          emoji.textContent = '🔵';
+          label.textContent = '5부제 미적용';
+          label.className = 'text-base font-extrabold text-blue-700 dark:text-blue-400';
+          detail.textContent = st.holidayName || `${st.weekdayName}요일`;
         } else if (st.isMyRestricted) {
-          cardEl.classList.add('state-no');
-          emojiEl.textContent = '🔴';
-          stateEl.textContent = '운행 제한';
-          detailEl.textContent = '제한번호 [' + GROUPS[appState.selectedGroup].compact + ']';
+          card.classList.add('!bg-rose-50', 'dark:!bg-rose-950/40', '!border-rose-200', 'dark:!border-rose-800');
+          emoji.textContent = '🔴';
+          label.textContent = '운행 제한';
+          label.className = 'text-base font-extrabold text-rose-600 dark:text-rose-400';
+          detail.textContent = `제한번호 [${GROUPS[state.selectedGroup].compact}]`;
         } else {
-          cardEl.classList.add('state-ok');
-          emojiEl.textContent = '🟢';
-          stateEl.textContent = '운행 가능';
-          detailEl.textContent = '제한번호 [' + GROUPS[st.restrictedGroupId].compact + ']';
+          card.classList.add('!bg-emerald-50', 'dark:!bg-emerald-950/40', '!border-emerald-200', 'dark:!border-emerald-800');
+          emoji.textContent = '🟢';
+          label.textContent = '운행 가능';
+          label.className = 'text-base font-extrabold text-emerald-700 dark:text-emerald-400';
+          detail.textContent = `제한번호 [${GROUPS[st.restrictedGroupId].compact}]`;
         }
       }
 
-      function renderSixWeekCalendar(todayObj) {
-        var calEl = document.getElementById('calendarGrid');
-        var labelEl = document.getElementById('calMonthLabel');
-        if (!calEl) return;
+      function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        document.getElementById('calMonthLabel').textContent = `${state.calYear}년 ${state.calMonth + 1}월`;
+        const first = new Date(state.calYear, state.calMonth, 1);
+        const start = new Date(state.calYear, state.calMonth, 1 - first.getDay());
+        let html = '';
+        for (let w = 0; w < 5; w++) {
+          html += '<div class="grid grid-cols-7 gap-1">';
+          for (let d = 0; d < 7; d++) {
+            const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + d);
+            const st = evaluateDay(cur, state.selectedGroup);
+            const isOther = cur.getMonth() !== state.calMonth;
+            const isToday = cur.getFullYear() === 2026 && cur.getMonth() === 11 && cur.getDate() === 14;
+            let cls = 'min-h-[40px] rounded-lg p-1 border flex flex-col justify-between text-[10px] ';
+            if (st.isWeekend) cls += 'bg-slate-100/80 dark:bg-slate-900 border-slate-200 dark:border-slate-800 ';
+            else if (st.isMyRestricted && !st.holidayName) cls += 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 ';
+            else cls += 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 ';
+            if (isOther) cls += 'opacity-40 ';
+            if (isToday) cls += 'ring-2 ring-blue-600 dark:ring-blue-400 ';
 
-        var viewYear = appState.calYear;
-        var viewMonth = appState.calMonth;
-        if (labelEl) labelEl.textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
+            let numCls = 'font-extrabold text-slate-800 dark:text-slate-100 ';
+            if (st.holidayName || cur.getDay() === 0) numCls = 'font-extrabold text-rose-600 dark:text-rose-400 ';
+            else if (cur.getDay() === 6) numCls = 'font-extrabold text-blue-600 dark:text-blue-400 ';
 
-        var cleanToday = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
-        var firstOfMonth = new Date(viewYear, viewMonth, 1);
-        var dow = firstOfMonth.getDay();
-        var startSunday = new Date(viewYear, viewMonth, 1 - dow);
+            let pill = '';
+            if (!st.isWeekend) {
+              if (st.holidayName) pill = `<div class="text-[8px] text-center font-bold text-rose-600 bg-rose-50 dark:bg-slate-700 rounded px-0.5 truncate">${st.holidayName}</div>`;
+              else if (st.isMyRestricted) pill = `<div class="text-[8px] text-center font-extrabold text-white bg-rose-500 rounded px-0.5">5부제</div>`;
+              else pill = `<div class="text-[8.5px] text-center font-semibold text-slate-400">${GROUPS[st.restrictedGroupId].compact}</div>`;
+            }
 
-        var html = '';
-        for (var w = 0; w < 6; w++) {
-          html += '<div class="cal-row">';
-          for (var dOffset = 0; dOffset < 7; dOffset++) {
-            var cellDate = new Date(
-              startSunday.getFullYear(),
-              startSunday.getMonth(),
-              startSunday.getDate() + (w * 7) + dOffset
-            );
-            var st = evaluateDay(cellDate, appState.selectedGroup);
-            var isToday = isSameDate(cellDate, cleanToday);
-            var isOtherMonth = (cellDate.getMonth() !== viewMonth);
-            var isSun = (cellDate.getDay() === 0);
-            var isSat = (cellDate.getDay() === 6);
+            const todayBadge = isToday
+              ? `<span class="text-[8px] font-extrabold px-1 py-0.2 rounded bg-blue-600 text-white leading-tight whitespace-nowrap">오늘</span>`
+              : '';
 
-            var classes = ['cal-cell'];
-            if (st.isWeekend) classes.push('is-weekend');
-            else if (st.isMyRestricted && !st.holidayName) classes.push('is-restricted');
-            if (isToday) classes.push('is-today');
-            if (isOtherMonth) classes.push('is-other-month');
-
-            var dateStr = String(cellDate.getDate());
-            var dateClass = 'cal-date';
-            if (st.holidayName || isSun) dateClass += ' sun-text';
-            else if (isSat) dateClass += ' sat-text';
-
-            var topBadge = (isToday && !st.isWeekend) ? '<span class="badge-mini badge-today">오늘</span>' : '';
-            var bottomHtml = '';
-            if (st.isWeekend) bottomHtml = '';
-            else if (st.holidayName) bottomHtml = '<div class="cal-status-pill pill-holiday">' + st.holidayName + '</div>';
-            else if (st.isMyRestricted) bottomHtml = '<div class="cal-status-pill pill-5buje">5부제</div>';
-            else bottomHtml = '<div class="pill-normal">' + GROUPS[st.restrictedGroupId].compact + '</div>';
-
-            html += '<div class="' + classes.join(' ') + '">' +
-                      '<div class="cal-top"><span class="' + dateClass + '">' + dateStr + '</span>' + topBadge + '</div>' +
-                      bottomHtml +
-                    '</div>';
+            html += `<div class="${cls}"><div class="flex items-center justify-between gap-0.5"><span class="${numCls}">${cur.getDate()}</span>${todayBadge}</div>${pill}</div>`;
           }
           html += '</div>';
         }
-        calEl.innerHTML = html;
+        grid.innerHTML = html;
       }
 
       function renderAll() {
-        var selectorSection = document.getElementById('selectorSection');
-        if (selectorSection) {
-          if (appState.selectedGroup === null) selectorSection.classList.add('needs-selection');
-          else selectorSection.classList.remove('needs-selection');
-        }
-
-        var groupBtns = document.querySelectorAll('[data-group]');
-        for (var i = 0; i < groupBtns.length; i++) {
-          var gIdx = Number(groupBtns[i].getAttribute('data-group'));
-          if (appState.selectedGroup !== null && gIdx === appState.selectedGroup) {
-            groupBtns[i].classList.add('active');
+        document.querySelectorAll('.seg-btn').forEach(btn => {
+          const g = Number(btn.dataset.group);
+          if (g === state.selectedGroup) {
+            btn.className = 'seg-btn py-2.5 rounded-xl text-sm font-extrabold bg-white dark:bg-slate-700 text-blue-600 dark:text-white shadow-sm transition-all';
           } else {
-            groupBtns[i].classList.remove('active');
+            btn.className = 'seg-btn py-2.5 rounded-xl text-sm font-bold text-slate-500 dark:text-slate-400 transition-all';
           }
-        }
-
-        var today = new Date();
-        var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
-        var stToday = evaluateDay(today, appState.selectedGroup);
-        var stTomorrow = evaluateDay(tomorrow, appState.selectedGroup);
-
-        renderStatusHalf(
-          document.getElementById('statusCardToday'),
-          document.getElementById('statusEmojiToday'),
-          document.getElementById('statusDayToday'),
-          document.getElementById('statusStateToday'),
-          document.getElementById('statusDetailToday'),
-          '오늘',
-          stToday
-        );
-
-        renderStatusHalf(
-          document.getElementById('statusCardTomorrow'),
-          document.getElementById('statusEmojiTomorrow'),
-          document.getElementById('statusDayTomorrow'),
-          document.getElementById('statusStateTomorrow'),
-          document.getElementById('statusDetailTomorrow'),
-          '내일',
-          stTomorrow
-        );
-
-        var weeklyRuleLabel = document.getElementById('weeklyRuleLabel');
-        if (weeklyRuleLabel) {
-          var sm = stToday.effective.startDate;
-          weeklyRuleLabel.textContent = (stToday.effective.monthIndex + 1) + '월 기준 (' + (sm.getMonth() + 1) + '/' + sm.getDate() + '~)';
-        }
-
-        for (var wd = 1; wd <= 5; wd++) {
-          var gId = stToday.schedule[wd];
-          var colEl = document.getElementById('wCol' + wd);
-          var numEl = document.getElementById('wNum' + wd);
-          if (numEl) numEl.textContent = GROUPS[gId].compact;
-          if (colEl) {
-            colEl.classList.remove('my-col', 'target-col');
-            if (appState.selectedGroup !== null && gId === appState.selectedGroup) {
-              colEl.classList.add('my-col');
-            } else if (today.getDay() === wd) {
-              colEl.classList.add('target-col');
-            }
-          }
-        }
-
-        renderSixWeekCalendar(today);
-        updatePushUI();
+        });
+        const today = new Date(2026, 11, 14);
+        const tomorrow = new Date(2026, 11, 15);
+        renderStatus('Today', today);
+        renderStatus('Tomorrow', tomorrow);
+        renderCalendar();
       }
 
-      /* ---------- Event Bindings ---------- */
-      function bindEvents() {
-        var themeBtn = document.getElementById('themeBtn');
-        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
-
-        var groupBtns = document.querySelectorAll('[data-group]');
-        for (var i = 0; i < groupBtns.length; i++) {
-          groupBtns[i].addEventListener('click', function () {
-            try {
-              var g = Number(this.getAttribute('data-group'));
-              if (!isNaN(g) && g >= 0 && g <= 4) {
-                if (appState.selectedGroup === g) {
-                  appState.selectedGroup = null;
-                  safeRemoveStorage(STORAGE_GROUP_KEY);
-                } else {
-                  appState.selectedGroup = g;
-                  safeSetStorage(STORAGE_GROUP_KEY, g);
-                }
-                renderAll();
-              }
-            } catch (e) {}
-          });
-        }
-
-        var prevBtn = document.getElementById('calPrevBtn');
-        if (prevBtn) {
-          prevBtn.addEventListener('click', function () {
-            appState.calMonth -= 1;
-            if (appState.calMonth < 0) { appState.calMonth = 11; appState.calYear -= 1; }
-            renderSixWeekCalendar(new Date());
-          });
-        }
-
-        var nextBtn = document.getElementById('calNextBtn');
-        if (nextBtn) {
-          nextBtn.addEventListener('click', function () {
-            appState.calMonth += 1;
-            if (appState.calMonth > 11) { appState.calMonth = 0; appState.calYear += 1; }
-            renderSixWeekCalendar(new Date());
-          });
-        }
-
-        var todayBtn = document.getElementById('calTodayBtn');
-        if (todayBtn) {
-          todayBtn.addEventListener('click', function () {
-            var now = new Date();
-            appState.calYear = now.getFullYear();
-            appState.calMonth = now.getMonth();
-            renderSixWeekCalendar(now);
-          });
-        }
-
-        var monthsSel = document.getElementById('alarmMonthsSelect');
-        if (monthsSel) {
-          monthsSel.addEventListener('change', function () {
-            safeSetStorage(STORAGE_MONTHS_KEY, this.value);
-            updateAlarmDurationUI();
-          });
-        }
-
-        var alarmSel = document.getElementById('alarmTimeSelect');
-        if (alarmSel) {
-          alarmSel.addEventListener('change', function () {
-            safeSetStorage(STORAGE_ALARM_KEY, this.value);
-          });
-        }
-
-        var pushTimeSel = document.getElementById('pushAlarmTimeSelect');
-        if (pushTimeSel) {
-          pushTimeSel.addEventListener('change', function () {
-            appState.pushTime = this.value;
-            safeSetStorage(STORAGE_PUSH_TIME_KEY, this.value);
-            updatePushUI();
-          });
-        }
-
-        var pushToggleBtn = document.getElementById('pushToggleBtn');
-        if (pushToggleBtn) pushToggleBtn.addEventListener('click', handlePushToggleClick);
-
-        var pushTestBtn = document.getElementById('pushTestBtn');
-        if (pushTestBtn) pushTestBtn.addEventListener('click', handleFiveSecTestClick);
-
-        var downloadBtn = document.getElementById('downloadIcsBtn');
-        if (downloadBtn) downloadBtn.addEventListener('click', downloadCalendarICS);
-
-        var shareBtn = document.getElementById('shareAppBtn');
-        if (shareBtn) shareBtn.addEventListener('click', shareApp);
-
-        var installBtn = document.getElementById('installAppBtn');
-        if (installBtn) installBtn.addEventListener('click', handleInstallClick);
-
-        var modal = document.getElementById('installModal');
-        if (modal) {
-          modal.addEventListener('click', function (e) {
-            if (e.target === modal) closeInstallModal();
-          });
-        }
-
-        var modalX = document.getElementById('modalXBtn');
-        if (modalX) modalX.addEventListener('click', closeInstallModal);
-
-        var modalClose = document.getElementById('modalCloseBtn');
-        if (modalClose) modalClose.addEventListener('click', closeInstallModal);
-
-        window.addEventListener('beforeinstallprompt', function (e) {
-          try {
-            e.preventDefault();
-            appState.deferredPrompt = e;
-            updateInstallButtonUI();
-          } catch (err) {}
-        });
-
-        window.addEventListener('appinstalled', function () {
-          appState.deferredPrompt = null;
-          updateInstallButtonUI();
-          updateIosPushNotice();
-          showToast('홈 화면에 추가되었습니다!');
-        });
-      }
-
-      /* ---------- Init ---------- */
-      function initApp() {
-        try {
-          setupAppIconsAndPWA();
-          updateInstallButtonUI();
-          updateThemeIcon();
-          updateIosPushNotice();
-
-          var savedGroup = safeGetStorage(STORAGE_GROUP_KEY);
-          if (savedGroup !== null) {
-            var parsedGroup = parseInt(savedGroup, 10);
-            if (!isNaN(parsedGroup) && parsedGroup >= 0 && parsedGroup <= 4) {
-              appState.selectedGroup = parsedGroup;
-            }
-          }
-
-          var savedMonths = safeGetStorage(STORAGE_MONTHS_KEY);
-          var monthsSel = document.getElementById('alarmMonthsSelect');
-          if (savedMonths !== null && monthsSel) {
-            var parsedMonths = parseInt(savedMonths, 10);
-            if (!isNaN(parsedMonths) && parsedMonths >= 1 && parsedMonths <= 24) {
-              monthsSel.value = String(parsedMonths);
-            }
-          }
-          updateAlarmDurationUI();
-
-          var validAlarms = ['-240', '-180', '-120', '-60', '300', '360', '420', '480'];
-          var savedAlarm = safeGetStorage(STORAGE_ALARM_KEY);
-          var alarmSel = document.getElementById('alarmTimeSelect');
-          if (savedAlarm !== null && alarmSel && validAlarms.indexOf(String(savedAlarm)) !== -1) {
-            alarmSel.value = String(savedAlarm);
-          }
-
-          var savedPushTime = safeGetStorage(STORAGE_PUSH_TIME_KEY);
-          var pushSel = document.getElementById('pushAlarmTimeSelect');
-          if (savedPushTime !== null && pushSel && validAlarms.indexOf(String(savedPushTime)) !== -1) {
-            pushSel.value = String(savedPushTime);
-            appState.pushTime = String(savedPushTime);
-          }
-
-          var savedPushEnabled = safeGetStorage(STORAGE_PUSH_ENABLED_KEY);
-          var savedPushGroup = safeGetStorage(STORAGE_PUSH_GROUP_KEY);
-          if (savedPushEnabled === '1') {
-            appState.pushEnabled = true;
-            if (savedPushGroup !== null) {
-              var pg = parseInt(savedPushGroup, 10);
-              if (!isNaN(pg) && pg >= 0 && pg <= 4) appState.pushGroup = pg;
-            }
-          }
-
-          bindEvents();
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedGroup = Number(btn.dataset.group);
           renderAll();
-        } catch (e) {}
-      }
+        });
+      });
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        state.calMonth--;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+        renderCalendar();
+      });
+
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        state.calMonth++;
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+        renderCalendar();
+      });
+
+      document.getElementById('alarmMonthsSelect').addEventListener('change', (e) => {
+        const m = e.target.value;
+        document.getElementById('downloadIcsBtnText').textContent = `${m}개월 치 캘린더(.ics) 다운로드`;
+        document.getElementById('alarmCardDesc').textContent = `공휴일·면제일을 제외한 향후 ${m}개월 5부제 제한일만 등록됩니다.`;
+      });
+
+      document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+        const m = Number(document.getElementById('alarmMonthsSelect').value);
+        const alarmMin = Number(document.getElementById('alarmTimeSelect').value);
+        const trigger = alarmMin < 0 ? `TRIGGER:-PT${Math.abs(alarmMin)}M` : `TRIGGER:PT${alarmMin}M`;
+        const now = new Date(2026, 11, 14);
+        const end = new Date(now.getFullYear(), now.getMonth() + m, now.getDate());
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Transys5//5Buje Calendar//KO',
+          'CALSCALE:GREGORIAN'
+        ];
+        for (let d = new Date(now); d <= end; d.setDate(d.getDate() + 1)) {
+          const st = evaluateDay(d, state.selectedGroup);
+          if (!st.isWeekend && !st.holidayName && st.isMyRestricted) {
+            const ymd = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+            const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+            const nextYmd = `${next.getFullYear()}${pad2(next.getMonth() + 1)}${pad2(next.getDate())}`;
+            lines.push(
+              'BEGIN:VEVENT',
+              `UID:${ymd}-${state.selectedGroup}@transys5`,
+              `DTSTART;VALUE=DATE:${ymd}`,
+              `DTEND;VALUE=DATE:${nextYmd}`,
+              `SUMMARY:[트랜시스 5부제] 운행 제한 (${GROUPS[state.selectedGroup].compact})`,
+              'BEGIN:VALARM',
+              'ACTION:DISPLAY',
+              'DESCRIPTION:5부제 운행 제한일 알림',
+              trigger,
+              'END:VALARM',
+              'END:VEVENT'
+            );
+          }
+        }
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `transys5-${GROUPS[state.selectedGroup].compact}-${m}m.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`${m}개월 치 5부제 캘린더(.ics) 다운로드 완료!`);
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      });
+
+      renderAll();
     })();
   </script>
 </body>
