@@ -890,6 +890,13 @@
       const BASE_MONTH = 11; // 12월
       const BASE_DAY = 14;   // 2026-12-14 (월)
 
+      function getTodayLocal() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      const initialToday = getTodayLocal();
+
       function loadSavedGroup() {
         try {
           const raw = localStorage.getItem(STORAGE_KEYS.CAR_DIGIT);
@@ -926,8 +933,8 @@
 
       const state = {
         selectedGroup: loadSavedGroup(),
-        calYear: BASE_YEAR,
-        calMonth: BASE_MONTH,
+        calYear: initialToday.getFullYear(),
+        calMonth: initialToday.getMonth(),
         alarmMonths: loadSavedMonths(),
         alarmTime: loadSavedTime(),
         theme: loadSavedTheme()
@@ -1030,6 +1037,7 @@
 
       function renderCalendar() {
         const grid = document.getElementById('calendarGrid');
+        const today = getTodayLocal();
         document.getElementById('calMonthLabel').textContent = `${state.calYear}년 ${state.calMonth + 1}월`;
 
         const first = new Date(state.calYear, state.calMonth, 1);
@@ -1045,7 +1053,9 @@
             const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + d);
             const st = evaluateDay(cur, state.selectedGroup);
             const isOther = cur.getMonth() !== state.calMonth;
-            const isToday = cur.getFullYear() === BASE_YEAR && cur.getMonth() === BASE_MONTH && cur.getDate() === BASE_DAY;
+            const isToday = cur.getFullYear() === today.getFullYear()
+              && cur.getMonth() === today.getMonth()
+              && cur.getDate() === today.getDate();
 
             const cellCls = ['cal-cell'];
             if (st.isWeekend) cellCls.push('weekend');
@@ -1089,12 +1099,14 @@
       }
 
       function renderAll() {
+        const today = getTodayLocal();
+        const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
         document.querySelectorAll('.seg-btn').forEach((btn) => {
           const g = Number(btn.dataset.group);
           btn.classList.toggle('active', state.selectedGroup !== null && g === state.selectedGroup);
         });
-        renderStatus('Today', new Date(BASE_YEAR, BASE_MONTH, BASE_DAY));
-        renderStatus('Tomorrow', new Date(BASE_YEAR, BASE_MONTH, BASE_DAY + 1));
+        renderStatus('Today', today);
+        renderStatus('Tomorrow', tomorrow);
         renderCalendar();
       }
 
@@ -1136,8 +1148,9 @@
       });
 
       document.getElementById('calTodayBtn').addEventListener('click', () => {
-        state.calYear = BASE_YEAR;
-        state.calMonth = BASE_MONTH;
+        const today = getTodayLocal();
+        state.calYear = today.getFullYear();
+        state.calMonth = today.getMonth();
         renderCalendar();
       });
 
@@ -1175,7 +1188,7 @@
         const m = state.alarmMonths;
         const alarmMin = state.alarmTime;
         const trigger = alarmMin < 0 ? `TRIGGER:-PT${Math.abs(alarmMin)}M` : `TRIGGER:PT${alarmMin}M`;
-        const now = new Date(BASE_YEAR, BASE_MONTH, BASE_DAY);
+        const now = getTodayLocal();
         const end = new Date(now.getFullYear(), now.getMonth() + m, now.getDate());
 
         const lines = [
